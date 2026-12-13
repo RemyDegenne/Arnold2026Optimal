@@ -111,6 +111,9 @@ and `G`. With `S` the null of mean `μ₀` (the `_Iic` variants are for a mean a
 - **REGROW, upper bound at the other `α`.** `worstRelEPower_coinBet_le_logBetRatio` at a point mass,
   `worstRelEPower_coinBet_le_logBetRatioChord` at a law on `{A, B}`, and
   `worstRelEPower_coinBet_eq_bot` at `α_min` and `α_max`.
+- **Theorem 1 (a)** follows these steps in `AC2026/Theorem1A.lean`. For `β ≤ 0`, Jensen's inequality
+  for the convex `F_{0,β}` gives `𝔼_Q[f_β] ≤ 𝔼_Q[f_0]` (`eintegral_log_coinBet_le_of_nonpos`), and the
+  case `β = 0` concludes, with no chord or tangent.
 - **One-sided testing** (`AC2026/Theorem1B.lean`). The mean `μ₁` is not an alternative:
   `le_logBetRatioChord_of_forall_Ioo` passes the bounds at the means `μ > μ₁` to the limit. The lower
   bound at `α̃` uses the constant minorant `F_{α̃,β}(B)` for `β ≥ α̃`, so it does not need that

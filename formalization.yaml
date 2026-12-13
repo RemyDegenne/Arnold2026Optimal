@@ -59,8 +59,10 @@ status:
     Proposition 1, Corollary 1, Lemma 1 and the reduction of GROW and REGROW to the betting parameter
     proved, with the bounds on the e-powers that Theorems 1 and 2 need, in AC2026/CoinBetting.lean,
     AC2026/CEnvelope.lean and AC2026/EPower.lean (2026-12-13).
+    Theorem 1 (a) proved, with a GROW e-variable that is not a coin-betting one, entry E1 of
+    notes/paper-errata.md (2026-12-13).
     Theorem 1 (b) proved, with the value of REGROW (2026-12-13).
-  sorry_count: 4
+  sorry_count: 3
   sorry_in_definitions: 0
 
 automation:
@@ -104,8 +106,9 @@ alignment:
     - source: "thm:point — Theorem 1 (a)"
       lean: "Arnold2026Optimal.theorem_1_a"
       module: "Arnold2026Optimal.AC2026.Theorem1A"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
+      erratum: "E1"
       note: "Uniqueness of the GROW and REGROW e-variables is stated among the coin-betting e-variables, as the paper's proof reduces to them."
     - source: "thm:one-sided — Theorem 1 (b)"
       lean: "Arnold2026Optimal.theorem_1_b"

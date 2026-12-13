@@ -1,17 +1,74 @@
 \chapter{Testing a mean against a mean}
 \label{chap:point}
 
-Area C.
+Area C. Throughout, $A < \mu_0 < \mu_1 < B$, and the worst cases are over the laws on $[A,B]$ of mean $\mu_1$.
+
+\begin{lemma}
+\label{lem:point-grow}
+\uses{def:worst-case, def:FG, prp:coin-betting}
+\lean{Arnold2026Optimal.worstEPower_coinBet_eq_logBetRatioChord, Arnold2026Optimal.worstEPower_coinBet_lt_growParam}
+\leanok
+For $\alpha\in(\alpha_{\min},\alpha_{\max})$, the worst-case e-power of $E_\alpha$ is $G_{\alpha,0}(\mu_1)$. For every $\alpha\ne\alpha_G$, the worst-case e-power of $E_\alpha$ is strictly smaller than that of $E_{\alpha_G}$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:epower-chord, lem:regrow-upper, lem:FG-algebra, lem:bet-pos, lem:grow-param, lem:G-max}
+The value is Lemma~\ref{lem:epower-chord}. For $\alpha\in(\alpha_{\min},\alpha_{\max})$, $G_{\alpha,0}(\mu_1) = G_{\alpha,\alpha_G}(\mu_1) + G_{\alpha_G,0}(\mu_1)$ and $G_{\alpha,\alpha_G}(\mu_1) < 0$ by Lemma~\ref{lem:G-max}. For the other $\alpha$, $E_\alpha$ vanishes at $A$ or at $B$, which the law on $\{A,B\}$ of mean $\mu_1$ charges, so the worst-case e-power is $-\infty$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:point-negative-bet}
+\uses{def:FG}
+\lean{Arnold2026Optimal.eintegral_log_coinBet_le_of_nonpos}
+\leanok
+Let $\beta\le0$, and let $Q$ be a law of mean $\mu\ge\mu_0$ with $1+\beta(\mu-\mu_0)>0$. Then $\E_Q[f_\beta] \le \E_Q[f_0]$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:regrow-lower, lem:F-convex}
+$F_{0,\beta}$ is convex where $E_\beta>0$, so $F_{0,\beta}(\mu) + \E_Q[f_\beta] \le \E_Q[f_0]$ by Lemma~\ref{lem:regrow-lower}, and $F_{0,\beta}(\mu) = -\log(1+\beta(\mu-\mu_0)) \ge 0$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:point-regrow-lower}
+\uses{def:worst-case, def:FG}
+\lean{Arnold2026Optimal.coe_le_worstRelEPower_coinBet_of_le}
+\leanok
+For $\alpha\in[0,\alpha_{\max})$, the worst-case relative e-power of $E_\alpha$ is at least $\min\{F_{\alpha,\alpha_{\max}}(\mu_1), G_{\alpha,\alpha_G}(\mu_1)\}$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:complete-class, prp:coin-betting, lem:regrow-lower, lem:point-negative-bet, lem:bet-pos, lem:F-mono-param, lem:F-convex, lem:G-max}
+By Lemma~\ref{lem:complete-class}, it is enough to bound $\E_Q[f_\alpha]-\E_Q[f_\beta]$ below for each $\beta\in[\alpha_{\min},\alpha_{\max}]$ and each law $Q$ of mean $\mu_1$. If $\beta\ge\alpha$, $F_{\alpha,\beta}$ is convex, and the bound is $F_{\alpha,\beta}(\mu_1)\ge F_{\alpha,\alpha_{\max}}(\mu_1)$. If $0\le\beta\le\alpha$, it is concave, and the bound is $G_{\alpha,\beta}(\mu_1)\ge G_{\alpha,\alpha_G}(\mu_1)$. If $\beta\le0$, Lemma~\ref{lem:point-negative-bet} reduces to $\beta=0$. For this last case \cite[Appendix D]{AC26} uses the formula with two points of Lemma~\ref{lem:c-envelope}, and the derivative in $\beta$.
+\end{proof}
 
 \begin{theorem}
 \label{thm:point}
+\uses{def:worst-case, def:FG}
 \lean{Arnold2026Optimal.theorem_1_a}
 \leanok
 GROW and REGROW e-variables for the mean $\mu_0$ against the mean $\mu_1 > \mu_0$ \cite[Theorem 1 (a)]{AC26}.
 \end{theorem}
 
 \begin{proof}
-\uses{lem:reduction, lem:c-envelope}
-$\mathrm{GROW} = \sup_\alpha f_\alpha^c(\mu_1)$ with $f_\alpha^c$ linear; for REGROW, $\varphi(\alpha) = \inf_\beta F^c_{\alpha,\beta}(\mu_1)$ is bounded by $F_{\alpha,\alpha_{\max}}(\mu_1)$ and by $G_{\alpha,\alpha_G}(\mu_1)$, attained at $\alpha_R$ by the three cases of $\beta$ \cite[Appendix D]{AC26}.
+\leanok
+\uses{lem:reduction, lem:point-grow, lem:point-regrow-lower, lem:regrow-upper, lem:regrow-equation, lem:grow-param, lem:bet-pos, lem:F-mono-param, lem:G-mono-param}
+GROW is Lemma~\ref{lem:point-grow}, through Lemma~\ref{lem:reduction}. For REGROW, let $\alpha_R$ be the solution of $F_{\alpha,\alpha_{\max}}(\mu_1) = G_{\alpha,\alpha_G}(\mu_1)$ of Lemma~\ref{lem:regrow-equation}, and $c$ the common value. The worst-case relative e-power of $E_{\alpha_R}$ is at least $c$ by Lemma~\ref{lem:point-regrow-lower}. That of every other $E_\alpha$ is smaller than $c$: for $\alpha<\alpha_R$ it is at most $F_{\alpha,\alpha_{\max}}(\mu_1)<c$, by the alternative $\delta_{\mu_1}$; for $\alpha>\alpha_R$ it is at most $G_{\alpha,\alpha_G}(\mu_1)<c$, by the law on $\{A,B\}$ of mean $\mu_1$; and at $\alpha_{\min}$ and $\alpha_{\max}$ it is $-\infty$.
 \end{proof}
 
+\begin{lemma}
+\label{lem:point-grow-not-unique}
+\uses{def:worst-case}
+\lean{Arnold2026Optimal.exists_isGROW_forall_ne_coinBet}
+\leanok
+Some GROW e-variable for the mean $\mu_0$ against the mean $\mu_1$ is not a coin-betting function. The uniqueness in Theorem~\ref{thm:point} is among the coin-betting e-variables.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{thm:point, prp:coin-betting, lem:epower-chord, lem:grow-param}
+Lower $E_{\alpha_G}$ at the point $\mu_1$ to $e^{\ell(\mu_1)}$, where $\ell$ is the chord of $f_{\alpha_G}$ between $A$ and $B$. The result is an e-variable different from $E_{\alpha_G}$, since $f_{\alpha_G}$ is strictly concave. Its logarithm is at least $\ell$, so its e-power under every law of mean $\mu_1$ is at least $\ell(\mu_1)$, the worst-case e-power of $E_{\alpha_G}$.
+\end{proof}
