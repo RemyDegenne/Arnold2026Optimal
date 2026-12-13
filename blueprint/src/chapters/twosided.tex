@@ -63,15 +63,6 @@ Lemmas~\ref{lem:two-sided-lower} and~\ref{lem:two-sided-upper}, with the reducti
 
 \section{Theorem 1 (c)}
 
-\begin{theorem}
-\label{thm:two-sided}
-\lean{Arnold2026Optimal.theorem_1_c}
-\leanok
-The trivial GROW and the REGROW e-variable $E_{\hat\alpha}$ for the mean $\mu_0$ against a mean different from $\mu_0$, or at distance more than $\delta$ \cite[Theorem 1 (c)]{AC26}.
-
-The Lean statement is the one of the paper, whose second part is false for $\delta = \min(\mu_0-A, B-\mu_0)$ (Lemma~\ref{lem:two-sided-boundary}). Its first part and the corrected second part are Lemma~\ref{lem:two-sided-corrected}.
-\end{theorem}
-
 \begin{lemma}
 \label{lem:two-sided-corrected}
 \uses{def:worst-case, prp:coin-betting}
@@ -84,6 +75,22 @@ For the mean $\mu_0$ against a mean different from $\mu_0$, the constant $1$ is 
 \leanok
 \uses{lem:two-sided-grow, lem:two-sided-regrow}
 $A$ and $B$ are different from $\mu_0$, and at distance more than $\delta$ from it. Apply Lemmas~\ref{lem:two-sided-grow} and~\ref{lem:two-sided-regrow}.
+\end{proof}
+
+\begin{theorem}
+\label{thm:two-sided}
+\uses{def:worst-case}
+\lean{Arnold2026Optimal.theorem_1_c}
+\leanok
+The trivial GROW and the REGROW e-variable $E_{\hat\alpha}$ for the mean $\mu_0$ against a mean different from $\mu_0$, or at distance more than $\delta>0$ from $\mu_0$, if $[\mu_0-\delta,\mu_0+\delta]\subseteq(A,B)$ \cite[Theorem 1 (c)]{AC26}.
+
+The paper only assumes $(\mu_0-\delta,\mu_0+\delta)\subseteq(A,B)$, with which the second part is false for $\delta = \min(\mu_0-A, B-\mu_0)$ (Lemma~\ref{lem:two-sided-boundary}).
+\end{theorem}
+
+\begin{proof}
+\leanok
+\uses{lem:two-sided-param, lem:two-sided-corrected}
+Lemma~\ref{lem:two-sided-corrected}, and Lemma~\ref{lem:two-sided-param} for $\hat\alpha\in[\alpha_{\min},\alpha_{\max}]$.
 \end{proof}
 
 \begin{lemma}

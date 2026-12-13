@@ -62,12 +62,12 @@ status:
     Theorem 1 (a) proved, with a GROW e-variable that is not a coin-betting one, entry E1 of
     notes/paper-errata.md (2026-12-13).
     Theorem 1 (b) proved, with the value of REGROW (2026-12-13).
-    Theorem 1 (c) is blocked (2026-12-13): its claim for the alternatives at distance more than delta
-    is false for the largest delta that the paper allows (E2 in notes/paper-errata.md). The rest of
-    it, and the corrected claim, are proved in AC2026/TwoSided.lean.
+    Theorem 1 (c) proved in corrected form (2026-12-13): its claim for the alternatives at distance
+    more than delta is false for the largest delta that the paper allows, which the statement
+    excludes (E2 in notes/paper-errata.md).
     Theorem 2 (a) and (b) proved from Theorem 1 (a) and (b), by the reflection of [A, B] in
     AC2026/Reflection.lean (2026-12-13).
-  sorry_count: 1
+  sorry_count: 0
   sorry_in_definitions: 0
 
 automation:
@@ -129,10 +129,10 @@ alignment:
     - source: "thm:two-sided — Theorem 1 (c)"
       lean: "Arnold2026Optimal.theorem_1_c"
       module: "Arnold2026Optimal.AC2026.Theorem1C"
-      status: "blocked"
-      blocked: "E2"
-      relation: "closeMatch"
-      note: "Uniqueness of the GROW and REGROW e-variables is stated among the coin-betting e-variables, as the paper's proof reduces to them."
+      status: "proved"
+      relation: "narrowMatch"
+      erratum: "E2"
+      note: "Assumes [mu_0 - delta, mu_0 + delta] in (A, B), where the paper has the open interval. Uniqueness of the GROW and REGROW e-variables is stated among the coin-betting e-variables, as the paper's proof reduces to them."
     - source: "thm:mirror — Theorem 2 (a)"
       lean: "Arnold2026Optimal.theorem_2_a"
       module: "Arnold2026Optimal.AC2026.Theorem2A"

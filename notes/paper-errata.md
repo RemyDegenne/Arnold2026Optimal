@@ -55,6 +55,7 @@ are numbered `E1`, `E2`, … and never renumbered.
   `Arnold2026Optimal.not_forall_isGROW_coinBet_abs_sub` (GROW is not unique on `[0, 1]` for
   `μ₀ = δ = 1/2`) and `Arnold2026Optimal.not_isGROW_one_abs_sub` (the constant `1` is not GROW for
   `δ = μ₀ - A < B - μ₀`). All are in `AC2026/TwoSided.lean`. The headline statement
-  `Arnold2026Optimal.theorem_1_c` is still the paper's, so it is false and marked blocked.
+  `Arnold2026Optimal.theorem_1_c` assumes `[μ₀ - δ, μ₀ + δ] ⊆ (A, B)`, as decided on
+  2026-12-13; it was first stated with the paper's condition.
 - **Kind:** missing hypothesis (a boundary case).
 - **Found:** round of 2026-12-13, area E. The phase-1 statement check had not found it.

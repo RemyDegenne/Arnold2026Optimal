@@ -6,6 +6,7 @@ Authors: Remy Degenne
 module
 
 public import Arnold2026Optimal.AC2026.Defs
+import Arnold2026Optimal.AC2026.TwoSided
 
 /-!
 # Theorem 1 (c): two-sided testing
@@ -14,16 +15,15 @@ For the laws on `[A, B]` with mean `μ₀` against those with mean different fro
 e-variable is the constant `1`, and the REGROW e-variable is `E_{α̂}` for
 `α̂ = ((A + B) / 2 - μ₀) / ((μ₀ - A) (B - μ₀)) ∈ [α_min, α_max]` [AC26, Theorem 1 (c)]. The same
 holds against the laws with mean at distance larger than `δ` from `μ₀`, for every `δ > 0` with
-`(μ₀ - δ, μ₀ + δ) ⊆ (A, B)`. In each case, the constant `1 = E_0` and `E_{α̂}` are the only GROW,
+`[μ₀ - δ, μ₀ + δ] ⊆ (A, B)`. In each case, the constant `1 = E_0` and `E_{α̂}` are the only GROW,
 respectively REGROW, e-variables among the coin-betting ones.
 
 ## Implementation notes
 
-The statement is the paper's, and its part on `δ` is false for `δ = min (μ₀ - A) (B - μ₀)`, which
-the condition `(μ₀ - δ, μ₀ + δ) ⊆ (A, B)` allows: see `notes/paper-errata.md`, and
-`not_forall_isGROW_coinBet_abs_sub` and `not_isGROW_one_abs_sub` in `AC2026/TwoSided.lean`. That
-file proves everything else: the first part, `isGROW_isREGROW_compl_singleton`, and the part on `δ`
-when `[μ₀ - δ, μ₀ + δ] ⊆ (A, B)`, `isGROW_isREGROW_abs_sub`.
+The paper only assumes `(μ₀ - δ, μ₀ + δ) ⊆ (A, B)`, for the open interval, which also allows
+`δ = min (μ₀ - A) (B - μ₀)`. Its claim is false for this `δ`: see the entry E2 of
+`notes/paper-errata.md`, and `not_forall_isGROW_coinBet_abs_sub` and `not_isGROW_one_abs_sub` in
+`AC2026/TwoSided.lean`. The proof is in that file.
 
 ## References
 
@@ -40,7 +40,9 @@ namespace Arnold2026Optimal
 
 variable {A B μ₀ : ℝ}
 
-/-- **Two-sided testing** [AC26, Theorem 1 (c)]. -/
+/-- **Two-sided testing** [AC26, Theorem 1 (c)], with the condition on `δ` corrected: the paper
+assumes `(μ₀ - δ, μ₀ + δ) ⊆ (A, B)`, with which the claim is false for `δ = min (μ₀ - A) (B - μ₀)`,
+instead of `[μ₀ - δ, μ₀ + δ] ⊆ (A, B)`. -/
 theorem theorem_1_c (hA : A < μ₀) (hB : μ₀ < B) :
     twoSidedRegrowParam A B μ₀ ∈ Icc (μ₀ - B)⁻¹ (μ₀ - A)⁻¹ ∧
     IsGROW (meanLaws A B {μ₀}) (meanLaws A B {μ₀}ᶜ) (fun _ ↦ 1) ∧
@@ -48,7 +50,7 @@ theorem theorem_1_c (hA : A < μ₀) (hB : μ₀ < B) :
     IsREGROW (meanLaws A B {μ₀}) (meanLaws A B {μ₀}ᶜ) (coinBet μ₀ (twoSidedRegrowParam A B μ₀)) ∧
     (∀ α, IsREGROW (meanLaws A B {μ₀}) (meanLaws A B {μ₀}ᶜ) (coinBet μ₀ α) →
       α = twoSidedRegrowParam A B μ₀) ∧
-    ∀ δ > 0, Ioo (μ₀ - δ) (μ₀ + δ) ⊆ Ioo A B →
+    ∀ δ > 0, Icc (μ₀ - δ) (μ₀ + δ) ⊆ Ioo A B →
       IsGROW (meanLaws A B {μ₀}) (meanLaws A B {μ | δ < |μ - μ₀|}) (fun _ ↦ 1) ∧
       (∀ α, IsGROW (meanLaws A B {μ₀}) (meanLaws A B {μ | δ < |μ - μ₀|}) (coinBet μ₀ α) →
         α = 0) ∧
@@ -56,7 +58,8 @@ theorem theorem_1_c (hA : A < μ₀) (hB : μ₀ < B) :
         (coinBet μ₀ (twoSidedRegrowParam A B μ₀)) ∧
       ∀ α, IsREGROW (meanLaws A B {μ₀}) (meanLaws A B {μ | δ < |μ - μ₀|}) (coinBet μ₀ α) →
         α = twoSidedRegrowParam A B μ₀ := by
-  -- not provable: false for `δ = min (μ₀ - A) (B - μ₀)`, see the implementation notes
-  sorry
+  obtain ⟨hG, hG', hR, hR'⟩ := isGROW_isREGROW_compl_singleton hA hB
+  exact ⟨Ioo_subset_Icc_self (twoSidedRegrowParam_mem_Ioo hA hB), hG, hG', hR, hR',
+    fun _ hδ h ↦ isGROW_isREGROW_abs_sub hA hB hδ h⟩
 
 end Arnold2026Optimal

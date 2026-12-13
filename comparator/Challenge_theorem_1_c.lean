@@ -1,8 +1,27 @@
 module
 
-public import LMLExplore.EValues.KLInf
+public import LMLExplore.EValues.Numeraire.Grow
+public import LMLExplore.Order.Filter.CompleteClass
+public import Mathlib.Data.EReal.BigOperators
+public import Mathlib.MeasureTheory.Measure.Dirac.Def
+public import Statlib.ForMathlib.MeasureTheory.Integral.EReal.EIntegral
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Analysis.Convex.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import LMLExplore.Analysis.SpecialFunctions.Log.ENNRealLog
+public import LMLExplore.MeasureTheory.Integral.EReal
+public import Statlib.ForMathlib.MeasureTheory.Integral.EReal.Bochner
+public import TauCeti.Analysis.Convex.EffectiveDomain
+public import Mathlib.LinearAlgebra.AffineSpace.Independent
+public import LMLExplore.Analysis.Convex.Integral
+public import LMLExplore.MeasureTheory.Measure.Weighted
+public import Mathlib.Analysis.Convex.Combination
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+public import LMLExplore.EValues.ConstraintNull.UnitInterval
+public import Mathlib.Topology.UnitInterval
 
 /-! # Standalone extraction for `Arnold2026Optimal.theorem_1_c`
 Definitions are copied verbatim; theorem proofs are replaced by `sorry`.
@@ -15,6 +34,8 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 -- Namespace stubs (so later `open`s resolve).
+namespace MeasureTheory
+end MeasureTheory
 namespace ProbabilityTheory
 end ProbabilityTheory
 namespace Arnold2026Optimal
@@ -25,7 +46,7 @@ end Arnold2026Optimal
 open MeasureTheory
 open scoped ENNReal
 namespace ProbabilityTheory
-variable {𝓧 : Type*} {m𝓧 : MeasurableSpace 𝓧} {S 𝒬 : Set (Measure 𝓧)} {E : 𝓧 → ℝ≥0∞}
+variable {𝓧 : Type*} {m𝓧 : MeasurableSpace 𝓧} {S 𝒬 𝒬' : Set (Measure 𝓧)} {E E' : 𝓧 → ℝ≥0∞}
 
 /-- The **worst-case e-power** of `E` over the alternatives `𝒬`: the infimum over `Q ∈ 𝒬` of
 `∫ᵉ x, log (E x) ∂Q` [AC26, (1)]. -/
@@ -61,13 +82,13 @@ namespace Arnold2026Optimal
 def meanLaws (A B : ℝ) (M : Set ℝ) : Set (Measure (Icc A B)) :=
   {P | IsProbabilityMeasure P ∧ ∫ x, (x : ℝ) ∂P ∈ M}
 
-/-- The **coin-betting e-variable** `E_α : x ↦ 1 + α (x - μ₀)` on `[A, B]` [AC26, (3)], with values
+/-- The **coin-betting e-variable** `E_α : x ↦ 1 + α (x - μ₀)` on `[A, B]` [AC26, (5)], with values
 in `[0, ∞]`; it is truncated at `0`, which does not happen for `α ∈ [(μ₀ - B)⁻¹, (μ₀ - A)⁻¹]`. -/
 noncomputable def coinBet {A B : ℝ} (μ₀ α : ℝ) (x : Icc A B) : ℝ≥0∞ :=
   ENNReal.ofReal (1 + α * ((x : ℝ) - μ₀))
 
 /-- The REGROW betting parameter of the two-sided problem,
-`((A + B) / 2 - μ₀) / ((μ₀ - A) (B - μ₀))` [AC26, (7)]. -/
+`((A + B) / 2 - μ₀) / ((μ₀ - A) (B - μ₀))` [AC26, (9)]. -/
 noncomputable def twoSidedRegrowParam (A B μ₀ : ℝ) : ℝ :=
   ((A + B) / ((2 : ℕ) : ℝ) - μ₀) / ((μ₀ - A) * (B - μ₀))
 
@@ -81,7 +102,9 @@ open scoped ENNReal
 namespace Arnold2026Optimal
 variable {A B μ₀ : ℝ}
 
-/-- **Two-sided testing** [AC26, Theorem 1 (c)]. -/
+/-- **Two-sided testing** [AC26, Theorem 1 (c)], with the condition on `δ` corrected: the paper
+assumes `(μ₀ - δ, μ₀ + δ) ⊆ (A, B)`, with which the claim is false for `δ = min (μ₀ - A) (B - μ₀)`,
+instead of `[μ₀ - δ, μ₀ + δ] ⊆ (A, B)`. -/
 theorem theorem_1_c (hA : A < μ₀) (hB : μ₀ < B) :
     twoSidedRegrowParam A B μ₀ ∈ Icc (μ₀ - B)⁻¹ (μ₀ - A)⁻¹ ∧
     IsGROW (meanLaws A B {μ₀}) (meanLaws A B {μ₀}ᶜ) (fun _ ↦ 1) ∧
@@ -89,7 +112,7 @@ theorem theorem_1_c (hA : A < μ₀) (hB : μ₀ < B) :
     IsREGROW (meanLaws A B {μ₀}) (meanLaws A B {μ₀}ᶜ) (coinBet μ₀ (twoSidedRegrowParam A B μ₀)) ∧
     (∀ α, IsREGROW (meanLaws A B {μ₀}) (meanLaws A B {μ₀}ᶜ) (coinBet μ₀ α) →
       α = twoSidedRegrowParam A B μ₀) ∧
-    ∀ δ > 0, Ioo (μ₀ - δ) (μ₀ + δ) ⊆ Ioo A B →
+    ∀ δ > 0, Icc (μ₀ - δ) (μ₀ + δ) ⊆ Ioo A B →
       IsGROW (meanLaws A B {μ₀}) (meanLaws A B {μ | δ < |μ - μ₀|}) (fun _ ↦ 1) ∧
       (∀ α, IsGROW (meanLaws A B {μ₀}) (meanLaws A B {μ | δ < |μ - μ₀|}) (coinBet μ₀ α) →
         α = 0) ∧
