@@ -1,0 +1,17 @@
+\chapter{Two-sided testing}
+\label{chap:twosided}
+
+Area E.
+
+\begin{theorem}
+\label{thm:two-sided}
+\lean{Arnold2026Optimal.theorem_1_c}
+\leanok
+The trivial GROW and the REGROW e-variable $E_{\hat\alpha}$ for the mean $\mu_0$ against a mean different from $\mu_0$, or at distance more than $\delta$ \cite[Theorem 1 (c)]{AC26}.
+\end{theorem}
+
+\begin{proof}
+\uses{lem:reduction, lem:c-envelope}
+$\mathrm{GROW} = \sup_\alpha \min(f_\alpha(A), f_\alpha(B)) = 0$ and $\mathrm{REGROW} = \sup_\alpha \min(F_{\alpha,\alpha_{\min}}(A), F_{\alpha,\alpha_{\max}}(B))$.
+\end{proof}
+

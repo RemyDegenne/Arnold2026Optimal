@@ -1,14 +1,17 @@
 {
-  "PAPERKEY": {
-    "uri": "",
+  "AC26": {
+    "uri": "https://arxiv.org/abs/2601.11347",
     "citation": {
-      "id": "PAPERKEY",
+      "id": "AC26",
       "type": "article",
-      "title": "<title of the paper>",
-      "author": [{"family": "<family name>", "given": "<given name>"}],
+      "title": "Optimal e-values for testing the mean of a bounded random variable against a composite alternative",
+      "author": [
+        {"family": "Arnold", "given": "Sebastian"},
+        {"family": "Clerico", "given": "Eugenio"}
+      ],
       "issued": {"date-parts": [[2026]]}
     },
-    "identifiers": {},
-    "version": ""
+    "identifiers": {"arxiv": "2601.11347"},
+    "version": "v2"
   }
 }

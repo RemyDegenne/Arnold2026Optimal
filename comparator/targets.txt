@@ -1,0 +1,7 @@
+example_1
+theorem_1_a
+theorem_1_b
+remark_1
+theorem_1_c
+theorem_2_a
+theorem_2_b

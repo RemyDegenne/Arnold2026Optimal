@@ -1,0 +1,28 @@
+\chapter{One-sided testing}
+\label{chap:onesided}
+
+Area D.
+
+\begin{theorem}
+\label{thm:one-sided}
+\lean{Arnold2026Optimal.theorem_1_b}
+\leanok
+GROW and REGROW e-variables for the mean at most $\mu_0$ against the mean larger than $\mu_1$ \cite[Theorem 1 (b)]{AC26}.
+\end{theorem}
+
+\begin{proof}
+\uses{lem:reduction, lem:c-envelope, cor:one-sided, rem:one-sided}
+As Theorem~\ref{thm:point}, with the infimum over $\mu > \mu_1$ and Corollary~\ref{cor:one-sided}.
+\end{proof}
+
+\begin{remark}
+\label{rem:one-sided}
+\lean{Arnold2026Optimal.remark_1}
+\leanok
+The explicit one-sided REGROW parameter is the unique solution in $(\alpha_G, \alpha_{\max})$ of $F_{\alpha,\alpha_{\max}}(B) = G_{\alpha,\alpha_G}(\mu_1)$ \cite[Remark 1]{AC26}.
+\end{remark}
+
+\begin{proof}
+Direct calculation; strict monotonicity of both sides.
+\end{proof}
+

@@ -1,0 +1,77 @@
+# Blueprint outline
+
+Written 2026-12-13, on LMLExplore `fa6a0a4`.
+
+## Source and scope
+
+- **[AC26]** S. Arnold and E. Clerico, *Optimal e-values for testing the mean of a bounded random
+  variable against a composite alternative*, arXiv:2601.11347v2, CC BY 4.0, TeX source in
+  `source/`. Separate counters: Example 1, Theorem 1 (a)–(c), Remarks 1–2 in the main text;
+  Proposition 1, Corollary 1, Lemma 1, Theorem 2 (a)–(b) in the supplement.
+- **Scope.** Example 1, Theorem 1 (a)–(c), Remark 1, and Theorem 2, the mirror case `μ₁ < μ₀` that
+  Remark 2 states. Proposition 1 (Clerico's admissibility), Corollary 1 and Lemma 1 enter as
+  blueprint lemmas used by the proofs. Not formalized: the prose identification of the worst-case
+  distributions after Theorem 1 and Figures 1–3.
+
+## Modelling
+
+- **Sample space** `Icc A B` (subtype of `ℝ`). `meanLaws A B M`: the probability measures with mean
+  in `M`; the paper's nulls and alternatives are `meanLaws A B {μ₀}`, `Iic μ₀`, `{μ₁}`, `Ioi μ₁`,
+  `{μ₀}ᶜ`, `{μ | δ < |μ - μ₀|}`, and for Theorem 2 `Ici μ₀`, `Iio μ₁`.
+- **E-variables** are Statlib's `IsEVar E S` with `E : 𝓧 → ℝ≥0∞`; the e-power is
+  `∫ᵉ x, ENNReal.log (E x) ∂Q` (Statlib's extended integral, `-∞` when the negative part has
+  infinite mean, as in the paper); `GRO(Q)` is LMLExplore's `maxEPower Q S`.
+- **GROW and REGROW** for a set of alternatives: `worstEPower`, `worstRelEPower`, `IsGROW`,
+  `IsREGROW` in `ForLMLExplore/EValues/Numeraire/WorstCase.lean`. LMLExplore's `worstCaseGrowth`
+  (`EValues/Numeraire/Grow.lean`) is the prior-based version with a real offset; the paper's
+  offset `maxEPower Q S` is in `EReal`.
+- **"The GROW e-variable is `E_α`"** is stated as: `E_α` is GROW, and no other coin-betting
+  e-variable is (the paper's proofs reduce to the coin-betting class through Proposition 1 and
+  identify the parameter). GROW maximizers are not unique as functions (an e-variable below `E_α`
+  away from the support of the worst cases has the same worst case).
+- `coinBet μ₀ α x = ofReal (1 + α (x - μ₀))`; `F_{α,β}` and `G_{α,β}` are `logBetRatio` and
+  `logBetRatioChord` with `Real.log`, used only where the arguments are positive: the equations
+  defining `α_R` are stated on the open intervals, where `α = α_max` (resp. `α_min`) is excluded,
+  which is not a solution under the paper's `log 0 = -∞`.
+- **Example 1** on `Bool` with Mathlib's `Ber(true, false, μ)`, `μ : unitInterval`; `kl` is
+  LMLExplore's `klBer`; `Z_ε` is `bernoulliBet μ₀ ε`.
+
+## What exists
+
+- **Statlib/LMLExplore**: `IsEVar`, `∫ᵉ`, `maxEPower`, `maxEPower_le_iff`,
+  `IsEVar.eintegral_log_le_maxEPower`; the constraint nulls (`EValues/ConstraintNull/`), with
+  `isEVar_constraintNull_iff` (e-variables below a bet, [LRR26, Theorem 3.1]); on `[0, 1]`,
+  `meanEqNull`, `meanLeNull`, `isEVar_meanEqNull_iff`, `isEVar_meanLeNull_iff`,
+  `isAdmissibleEVar_meanEqNull_iff` ([Cle25, Theorem 1] = [AC26, Proposition 1] on `[0, 1]`);
+  `klBer` and its Bernoulli lemmas (`InformationTheory/KullbackLeibler/Bernoulli.lean`).
+- **Mathlib**: `bernoulliMeasure`, `ConvexOn`/`ConcaveOn`, `Real.log`, `Real.rpow`, strict
+  monotonicity and intermediate value theorems.
+
+## Chapters and areas
+
+| Chapter | Area | Results |
+|---|---|---|
+| `reduction.tex` | A | Proposition 1 and Corollary 1 on `[A, B]`, Lemma 1 (c-envelopes), the reduction of GROW and REGROW to the coin-betting parameters |
+| `bernoulli.tex` | B | Example 1 |
+| `point.tex` | C | Theorem 1 (a) |
+| `onesided.tex` | D | Theorem 1 (b), Remark 1 |
+| `twosided.tex` | E | Theorem 1 (c) |
+| `mirror.tex` | F | Theorem 2 (a), (b) |
+
+## Proof routes
+
+- **A.** Proposition 1 on `[A, B]` from LMLExplore's constraint-null theory (or by the affine map
+  onto `[0, 1]` and `isEVar_meanEqNull_iff`); Corollary 1 as in the paper; Lemma 1 as in Appendix C
+  (two-point laws). Reduction: `GRO(Q) = sup_β E_Q[f_β]`, and for an e-variable `E ≤ E_α`, the
+  worst-case (relative) e-power of `E` is at most that of `E_α`.
+- **B.** Direct computation on `Bool`; concavity of `μ ↦ -kl(μ, ε)` and monotonicity in `ε`.
+- **C.** As in the paper's proof of (a): `GROW = sup_α f_α^c(μ₁)` with `f_α^c` linear; for REGROW
+  the bounds `φ(α) ≤ F_{α,α_max}(μ₁)` and `φ(α) ≤ G_{α,α_G}(μ₁)`, and the three cases of `β`.
+- **D.** As (a) with the infimum over `μ > μ₁`; Remark 1 by direct calculation.
+- **E.** `GROW = sup_α min (f_α(A), f_α(B)) = 0`; `REGROW = sup_α min (F_{α,α_min}(A), F_{α,α_max}(B))`.
+- **F.** The reflection `x ↦ A + B - x` maps Theorem 2 onto Theorem 1 and Remark 1, with
+  `α ↦ -α`; `F` and `G` are invariant.
+
+## Dependencies
+
+A and B start in parallel; C, D and E need A and are independent of each other; F needs C and D.

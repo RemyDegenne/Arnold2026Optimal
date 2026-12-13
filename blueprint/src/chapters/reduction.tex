@@ -1,0 +1,45 @@
+\chapter{The reduction to coin betting}
+\label{chap:reduction}
+
+Area A. Appendices B and C of \cite{AC26}. Library-shaped.
+
+\begin{proposition}
+\label{prp:coin-betting}
+Every e-variable for the laws on $[A,B]$ with mean $\mu_0 \in (A,B)$ is dominated pointwise by a coin-betting e-variable $E_\alpha$, $\alpha \in [(\mu_0-B)^{-1}, (\mu_0-A)^{-1}]$ \cite[Proposition 1]{AC26}, \cite[Theorem 1]{Cle25}.
+\end{proposition}
+
+\begin{proof}
+LMLExplore's characterization of the e-variables of constraint nulls, or the affine map onto $[0,1]$ and \texttt{isEVar\_meanEqNull\_iff}.
+\end{proof}
+
+\begin{corollary}
+\label{cor:one-sided}
+\uses{prp:coin-betting}
+Every e-variable for the laws on $[A,B]$ with mean at most $\mu_0$ is dominated by some $E_\alpha$ with $\alpha \in [0, (\mu_0-A)^{-1}]$ \cite[Corollary 1]{AC26}.
+\end{corollary}
+
+\begin{proof}
+\uses{prp:coin-betting}
+The null is the union of the nulls with mean $\mu \le \mu_0$; point masses rule out $\alpha < 0$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:c-envelope}
+The c-envelope $f^c(x) = \inf\{\E_Q f : \E_Q X = x\}$ is below $f$, monotone with $f$, equal to $f$ for convex $f$, linear between $A$ and $B$ for concave $f$, and the infimum of two-point chords \cite[Lemma 1]{AC26}.
+\end{lemma}
+
+\begin{proof}
+As in \cite[Appendix C]{AC26}: point masses, mixtures with $\delta_A$, Jensen, and the double integral over the two sides of the mean.
+\end{proof}
+
+\begin{lemma}
+\label{lem:reduction}
+\uses{prp:coin-betting, lem:c-envelope}
+The largest e-power under $Q$ is $\sup_\beta \E_Q[f_\beta]$, and the worst-case (relative) e-power of an e-variable is at most that of a dominating coin-betting e-variable; so GROW and REGROW reduce to the betting parameter, with the c-envelopes.
+\end{lemma}
+
+\begin{proof}
+\uses{prp:coin-betting, cor:one-sided}
+Monotonicity of the logarithm.
+\end{proof}
+

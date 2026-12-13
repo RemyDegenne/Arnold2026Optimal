@@ -3,22 +3,28 @@
 Machine-checkable verification, with comparator (Lean's `lake comparator`, formerly
 [leanprover/comparator](https://github.com/leanprover/comparator)),
 that this repository proves the headline results claimed in [`formalization.yaml`](../formalization.yaml)
-without having to read or trust the Lean development in `PaperLib/`.
+without having to read or trust the Lean development in `Arnold2026Optimal/`.
 
-**Status.** <Which challenges are proved, when `scripts/comparator-verify.sh` last passed and how
-(`--insecure` or sandboxed).>
+**Status.** Phase 1 (2026-12-13): every challenge is generated and compiles; none is proved yet,
+and `scripts/comparator-verify.sh` has not been run.
 
 Each challenge is one file that imports modules of LMLExplore, LML, Tau Ceti and Mathlib only (those
 the project uses), no project modules and no sibling helpers.
 
 ## The trust story
 
-For each headline theorem `PaperLib.<name>` there is a challenge file `Challenge_<name>.lean` and a
+For each headline theorem `Arnold2026Optimal.<name>` there is a challenge file `Challenge_<name>.lean` and a
 config `<name>.json`; the list is `targets.txt`:
 
 | paper result | challenge(s) |
 |---|---|
-| Theorem 1 (<what it says>) | `<name>` |
+| Example1 | `example_1` |
+| Theorem1A | `theorem_1_a` |
+| Theorem1B | `theorem_1_b` |
+| Remark1 | `remark_1` |
+| Theorem1C | `theorem_1_c` |
+| Theorem2A | `theorem_2_a` |
+| Theorem2B | `theorem_2_b` |
 
 Each challenge states the theorem with `sorry`, with every definition of the project that the
 statement rests on copied verbatim from its source by

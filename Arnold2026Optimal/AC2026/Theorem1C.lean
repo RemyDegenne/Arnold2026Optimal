@@ -1,0 +1,53 @@
+/-
+Copyright (c) 2026 Remy Degenne. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Remy Degenne
+-/
+module
+
+public import Arnold2026Optimal.AC2026.Defs
+
+/-!
+# Theorem 1 (c): two-sided testing
+
+For the laws on `[A, B]` with mean `μ₀` against those with mean different from `μ₀`, the GROW
+e-variable is the constant `1`, and the REGROW e-variable is `E_{α̂}` for
+`α̂ = ((A + B) / 2 - μ₀) / ((μ₀ - A) (B - μ₀)) ∈ [α_min, α_max]` [AC26, Theorem 1 (c)]. The same
+holds against the laws with mean at distance larger than `δ` from `μ₀`, for every `δ > 0` with
+`(μ₀ - δ, μ₀ + δ) ⊆ (A, B)`. In each case, the constant `1 = E_0` and `E_{α̂}` are the only GROW,
+respectively REGROW, e-variables among the coin-betting ones.
+
+## References
+
+* [AC26] S. Arnold and E. Clerico, *Optimal e-values for testing the mean of a bounded random
+  variable against a composite alternative*, arXiv:2601.11347v2.
+-/
+
+@[expose] public section
+
+open MeasureTheory ProbabilityTheory Set
+open scoped ENNReal
+
+namespace Arnold2026Optimal
+
+variable {A B μ₀ : ℝ}
+
+/-- **Two-sided testing** [AC26, Theorem 1 (c)]. -/
+theorem theorem_1_c (hA : A < μ₀) (hB : μ₀ < B) :
+    twoSidedRegrowParam A B μ₀ ∈ Icc (μ₀ - B)⁻¹ (μ₀ - A)⁻¹ ∧
+    IsGROW (meanLaws A B {μ₀}) (meanLaws A B {μ₀}ᶜ) (fun _ ↦ 1) ∧
+    (∀ α, IsGROW (meanLaws A B {μ₀}) (meanLaws A B {μ₀}ᶜ) (coinBet μ₀ α) → α = 0) ∧
+    IsREGROW (meanLaws A B {μ₀}) (meanLaws A B {μ₀}ᶜ) (coinBet μ₀ (twoSidedRegrowParam A B μ₀)) ∧
+    (∀ α, IsREGROW (meanLaws A B {μ₀}) (meanLaws A B {μ₀}ᶜ) (coinBet μ₀ α) →
+      α = twoSidedRegrowParam A B μ₀) ∧
+    ∀ δ > 0, Ioo (μ₀ - δ) (μ₀ + δ) ⊆ Ioo A B →
+      IsGROW (meanLaws A B {μ₀}) (meanLaws A B {μ | δ < |μ - μ₀|}) (fun _ ↦ 1) ∧
+      (∀ α, IsGROW (meanLaws A B {μ₀}) (meanLaws A B {μ | δ < |μ - μ₀|}) (coinBet μ₀ α) →
+        α = 0) ∧
+      IsREGROW (meanLaws A B {μ₀}) (meanLaws A B {μ | δ < |μ - μ₀|})
+        (coinBet μ₀ (twoSidedRegrowParam A B μ₀)) ∧
+      ∀ α, IsREGROW (meanLaws A B {μ₀}) (meanLaws A B {μ | δ < |μ - μ₀|}) (coinBet μ₀ α) →
+        α = twoSidedRegrowParam A B μ₀ := by
+  sorry
+
+end Arnold2026Optimal

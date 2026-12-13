@@ -5,55 +5,62 @@
 version: "v0.4"
 
 project:
-  name: "PAPERREPO"
+  name: "Arnold2026Optimal"
   description: >-
-    <One paragraph: which paper, which results, on which libraries (LMLExplore, and through it
-    LML, Tau Ceti and Mathlib), in which generality, and the two-phase plan (phase 1 sorry-ed
-    headline statements with comparator challenges, phase 2 proofs).>
+    A formalization of S. Arnold and E. Clerico, "Optimal e-values for testing the mean of a
+    bounded random variable against a composite alternative" (arXiv:2601.11347v2), on top of
+    LMLExplore and through it LML, Tau Ceti and Mathlib: the GROW and REGROW e-variables for testing
+    the mean of a law on an interval [A, B] against a point, a one-sided and a two-sided composite
+    alternative, the mirror case, and the Bernoulli example. Phase 1: sorry-ed headline statements
+    with comparator challenges; phase 2: proofs.
   authors:
-    - "PAPERAUTHOR"
+    - "Remy Degenne"
   responsible_maintainers:
-    - "PAPERAUTHOR"
+    - "Remy Degenne"
   license: "Apache-2.0"
-  repository: "https://github.com/PAPEROWNER/PAPERREPO"
-  blueprint: "https://PAPEROWNER.github.io/PAPERREPO/blueprint/"
+  repository: "https://github.com/RemyDegenne/Arnold2026Optimal"
+  blueprint: "https://RemyDegenne.github.io/Arnold2026Optimal/blueprint/"
 
 repository:
   role: "substantive-development"
 
 sources:
-  - title: "<Paper title>"
+  - title: "Optimal e-values for testing the mean of a bounded random variable against a composite alternative"
     authors:
-      - "<Paper author>"
-    id: "<Venue year, paper number or arXiv id, with the revision whose numbering the citations use>"
-    type: "conference-paper"
-    location: "<Which results of the paper are formalized; see status.scope>"
+      - "Sebastian Arnold"
+      - "Eugenio Clerico"
+    id: "arXiv:2601.11347v2; citations use the numbering of v2"
+    type: "preprint"
+    location: "Example 1, Theorem 1 (a)-(c), Remark 1 and Theorem 2 (a)-(b); see status.scope"
     relationship: "formalizes"
-    license: ""
+    license: "CC-BY-4.0"
     author_endorsement: "not-contacted"
     note: >-
-      <Where the paper source lives (source/), that the blueprint is a derived artifact of this
-      project, and whether the formalizer is an author. Errors found in the paper are in
-      notes/paper-errata.md.>
+      The arXiv TeX source of v2 is in source/, under its CC BY 4.0 license. The blueprint is a
+      derived artifact of this project. The formalizer is not an author of the paper. Errors found
+      in the paper are in notes/paper-errata.md.
 
 related_formalizations: []   # earlier or parallel formalizations of this paper, if any
 
 classification:
-  arxiv: ["<primary arXiv category>"]
+  arxiv: ["math.ST"]
   msc2020:
-    - "<MSC code>"   # <meaning>
+    - "62F03"   # Parametric hypothesis testing
+    - "62C20"   # Minimax procedures in statistical decision theory
 
 status:
   scope: >-
-    <Phase 1: list every headline result with its Lean name and blueprint label.
-    Phase 2: what is proved, what is not, and the dated history of major changes.>
-  sorry_count: 0
+    Phase 1 (2026-12-13): 7 headline results stated with sorry, one file each in
+    Arnold2026Optimal/AC2026/, listed in alignment.statements with their blueprint labels; the
+    objects are in AC2026/Defs.lean, and GROW and REGROW for a set of alternatives in
+    ForLMLExplore/EValues/Numeraire/WorstCase.lean.
+  sorry_count: 7
   sorry_in_definitions: 0
 
 automation:
   methods:
     - method: "agent"
-      models: ["<the Claude models that wrote the code, e.g. claude-opus-5-5>"]
+      models: ["claude-opus-5-5"]
       framework: "Claude Code"
       tool_setup: >-
         The formalize-paper skill of the lml plugin
@@ -65,14 +72,16 @@ review:
   # unchecked until the phase-1 statement check; then self-assessed once the user has checked the
   # statements (author-verified when the user is an author of the paper), agent-reviewed while only
   # an agent has.
-  status: "unchecked"
-  reviewers: []
+  status: "agent-reviewed"
+  reviewers: ["claude-opus-5-5"]
   notes: >-
-    <Who checked the headline statements against the paper, and when. Comparator checks that the
-    project proves exactly them.>
+    The headline statements were checked against arXiv:2601.11347v2 by the agent that wrote them
+    (claude-opus-5-5), on 2026-12-13, with a numerical check of Remark 1 and of the REGROW parameter
+    of Theorem 1 (a); the user chose agent review. The check found no error in the paper.
+    Comparator checks that the project proves exactly them.
 
 alignment:
-  namespace: "PaperLib"
+  namespace: "Arnold2026Optimal"
   note: >-
     The full source-to-Lean map is the blueprint: each environment of blueprint/src/chapters/*.tex
     carries a \lean{} tag. Only the headline statements are repeated here. Each has its Literature
@@ -80,9 +89,44 @@ alignment:
     statement is more general), narrowMatch (the paper's is) or hasPart; and its entry in
     notes/paper-errata.md when the paper had to be corrected.
   statements:
-    - source: "<blueprint label> — <Theorem 1 of the paper>"
-      lean: "PaperLib.<name>"
-      module: "PaperLib.PaperResults.<File>"
+    - source: "ex:bernoulli — Example 1"
+      lean: "Arnold2026Optimal.example_1"
+      module: "Arnold2026Optimal.AC2026.Example1"
+      status: "stated"
+      relation: "closeMatch"
+      note: "The worst-case distributions and the values of REGROW are not stated; uniqueness among the Z_eps."
+    - source: "thm:point — Theorem 1 (a)"
+      lean: "Arnold2026Optimal.theorem_1_a"
+      module: "Arnold2026Optimal.AC2026.Theorem1A"
+      status: "stated"
+      relation: "closeMatch"
+      note: "Uniqueness of the GROW and REGROW e-variables is stated among the coin-betting e-variables, as the paper's proof reduces to them."
+    - source: "thm:one-sided — Theorem 1 (b)"
+      lean: "Arnold2026Optimal.theorem_1_b"
+      module: "Arnold2026Optimal.AC2026.Theorem1B"
+      status: "stated"
+      relation: "closeMatch"
+      note: "Uniqueness of the GROW and REGROW e-variables is stated among the coin-betting e-variables, as the paper's proof reduces to them."
+    - source: "rem:one-sided — Remark 1"
+      lean: "Arnold2026Optimal.remark_1"
+      module: "Arnold2026Optimal.AC2026.Remark1"
       status: "stated"
       relation: "exactMatch"
-      # erratum: "E1"
+    - source: "thm:two-sided — Theorem 1 (c)"
+      lean: "Arnold2026Optimal.theorem_1_c"
+      module: "Arnold2026Optimal.AC2026.Theorem1C"
+      status: "stated"
+      relation: "closeMatch"
+      note: "Uniqueness of the GROW and REGROW e-variables is stated among the coin-betting e-variables, as the paper's proof reduces to them."
+    - source: "thm:mirror — Theorem 2 (a)"
+      lean: "Arnold2026Optimal.theorem_2_a"
+      module: "Arnold2026Optimal.AC2026.Theorem2A"
+      status: "stated"
+      relation: "closeMatch"
+      note: "Uniqueness of the GROW and REGROW e-variables is stated among the coin-betting e-variables, as the paper's proof reduces to them."
+    - source: "thm:mirror — Theorem 2 (b)"
+      lean: "Arnold2026Optimal.theorem_2_b"
+      module: "Arnold2026Optimal.AC2026.Theorem2B"
+      status: "stated"
+      relation: "closeMatch"
+      note: "Uniqueness of the GROW and REGROW e-variables is stated among the coin-betting e-variables, as the paper's proof reduces to them."

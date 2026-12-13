@@ -1,0 +1,17 @@
+\chapter{Testing a mean against a mean}
+\label{chap:point}
+
+Area C.
+
+\begin{theorem}
+\label{thm:point}
+\lean{Arnold2026Optimal.theorem_1_a}
+\leanok
+GROW and REGROW e-variables for the mean $\mu_0$ against the mean $\mu_1 > \mu_0$ \cite[Theorem 1 (a)]{AC26}.
+\end{theorem}
+
+\begin{proof}
+\uses{lem:reduction, lem:c-envelope}
+$\mathrm{GROW} = \sup_\alpha f_\alpha^c(\mu_1)$ with $f_\alpha^c$ linear; for REGROW, $\varphi(\alpha) = \inf_\beta F^c_{\alpha,\beta}(\mu_1)$ is bounded by $F_{\alpha,\alpha_{\max}}(\mu_1)$ and by $G_{\alpha,\alpha_G}(\mu_1)$, attained at $\alpha_R$ by the three cases of $\beta$ \cite[Appendix D]{AC26}.
+\end{proof}
+

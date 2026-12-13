@@ -1,0 +1,12 @@
+{
+    "challenge_module": "Challenge_example_1",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "Arnold2026Optimal.example_1"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}
