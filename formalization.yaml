@@ -54,7 +54,8 @@ status:
     Arnold2026Optimal/AC2026/, listed in alignment.statements with their blueprint labels; the
     objects are in AC2026/Defs.lean, and GROW and REGROW for a set of alternatives in
     ForLMLExplore/EValues/Numeraire/WorstCase.lean.
-  sorry_count: 7
+    Phase 2: Example 1 proved (2026-12-13).
+  sorry_count: 6
   sorry_in_definitions: 0
 
 automation:
@@ -92,7 +93,7 @@ alignment:
     - source: "ex:bernoulli — Example 1"
       lean: "Arnold2026Optimal.example_1"
       module: "Arnold2026Optimal.AC2026.Example1"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       note: "The worst-case distributions and the values of REGROW are not stated; uniqueness among the Z_eps."
     - source: "thm:point — Theorem 1 (a)"

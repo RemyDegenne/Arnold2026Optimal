@@ -1,16 +1,90 @@
 \chapter{Testing a Bernoulli}
 \label{chap:bernoulli}
 
-Area B.
+Area B. The null is the Bernoulli law $\mathrm{Ber}(\mu_0)$ on $\{0,1\}$, with $\mu_0 \in (0,1)$, and the alternatives are Bernoulli laws $\mathrm{Ber}(\mu)$ for $\mu$ in a set $T \subseteq [0,1]$: $T = (\mu_0, 1]$ for the one-sided problem, $T = [0,1] \setminus \{\mu_0\}$ for the two-sided one. We write $\mathrm{kl}(\mu, \eps)$ for the relative entropy of $\mathrm{Ber}(\mu)$ with respect to $\mathrm{Ber}(\eps)$, with values in $[0, \infty]$.
+
+\begin{definition}
+\label{def:bernoulli-bet}
+\lean{Arnold2026Optimal.bernoulliBet}
+\leanok
+For $\eps \in [0,1]$, $Z_\eps(1) = \eps / \mu_0$ and $Z_\eps(0) = (1-\eps)/(1-\mu_0)$ \cite[Example 1]{AC26}.
+\end{definition}
+
+\begin{lemma}
+\label{lem:bernoulli-evar}
+\uses{def:bernoulli-bet}
+\lean{Arnold2026Optimal.isEVar_singleton_bernoulliMeasure_iff, Arnold2026Optimal.isEVar_bernoulliBet}
+\leanok
+A function $E : \{0,1\} \to [0,\infty]$ is an e-variable for $\mathrm{Ber}(\mu_0)$ if and only if $E \le Z_\eps$ for some $\eps \in [0,1]$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+$E$ is an e-variable when $\mu_0 E(1) + (1-\mu_0) E(0) \le 1$. Then both values are finite, and $\eps = \mu_0 E(1)$ works. Conversely, $\mu_0 Z_\eps(1) + (1-\mu_0) Z_\eps(0) = 1$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:bernoulli-epower}
+\uses{def:bernoulli-bet}
+\lean{Arnold2026Optimal.eintegral_log_bernoulliBet, Arnold2026Optimal.maxEPower_singleton_bernoulliMeasure, Arnold2026Optimal.eintegral_log_bernoulliBet_sub_maxEPower}
+\leanok
+Let $\mu, \eps \in [0,1]$. The e-power of $Z_\eps$ under $\mathrm{Ber}(\mu)$ is $\mathrm{kl}(\mu,\mu_0) - \mathrm{kl}(\mu,\eps)$, the largest e-power under $\mathrm{Ber}(\mu)$ is $\mathrm{kl}(\mu,\mu_0)$, and the relative e-power of $Z_\eps$ is $-\mathrm{kl}(\mu,\eps)$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The first claim is a computation with two terms, where $\mathrm{kl}(\mu,\mu_0) < \infty$. When $\mathrm{kl}(\mu,\eps) = \infty$, $Z_\eps$ vanishes at a point that $\mathrm{Ber}(\mu)$ charges, and both sides are $-\infty$. The largest e-power against a simple null is the relative entropy.
+\end{proof}
+
+\begin{lemma}
+\label{lem:bernoulli-grow}
+\lean{Arnold2026Optimal.worstEPower_bernoulliMeasure_nonpos, Arnold2026Optimal.worstEPower_one_bernoulliMeasure, Arnold2026Optimal.isGROW_one_bernoulliMeasure}
+\leanok
+If $\mu_0$ is in the closure of $T$, then the constant $1$ is a GROW e-variable against $\{\mathrm{Ber}(\mu) : \mu \in T\}$, with worst-case e-power $0$.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:bernoulli-epower}
+\leanok
+The worst-case e-power of an e-variable is at most $\mathrm{kl}(\mu,\mu_0)$ for all $\mu \in T$, hence for all $\mu$ in the closure of $T$, since $\mathrm{kl}(\cdot,\mu_0)$ is continuous. At $\mu = \mu_0$ this bound is $0$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:bernoulli-regrow}
+\uses{def:bernoulli-bet}
+\lean{Arnold2026Optimal.worstRelEPower_bernoulliBet_lt, Arnold2026Optimal.isREGROW_bernoulliBet}
+\leanok
+Let $a \in [0,1]$ be in the closure of $T$, with $T \subseteq [a,1]$ and $1 \in T$. Let $\eps' \in (a,1)$ with $\mathrm{kl}(a,\eps') = \mathrm{kl}(1,\eps')$. Then $Z_{\eps'}$ is a REGROW e-variable against $\{\mathrm{Ber}(\mu) : \mu \in T\}$, and no other $Z_\eps$, $\eps \in [0,1]$, is.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:bernoulli-evar, lem:bernoulli-epower}
+\leanok
+By convexity of $\mathrm{kl}(\cdot,\eps')$ on $[a,1]$, the worst-case relative e-power of $Z_{\eps'}$ is at least $-\mathrm{kl}(1,\eps')$. For $\eps \ne \eps'$, that of $Z_\eps$ is smaller. If $\eps < \eps'$, then $\mathrm{kl}(1,\eps) > \mathrm{kl}(1,\eps')$. If $\eps > \eps'$, then $\mathrm{kl}(a,\eps) > \mathrm{kl}(a,\eps') = \mathrm{kl}(1,\eps')$, and $\mathrm{kl}(\mu,\eps) > \mathrm{kl}(1,\eps')$ for some $\mu \in T$ close to $a$, by continuity if $\eps < 1$, and because $\mathrm{kl}(\mu,1) = \infty$ for $\mu < 1$ if $\eps = 1$. Every e-variable is below some $Z_\eps$, and the worst-case relative e-power is monotone.
+\end{proof}
+
+\begin{lemma}
+\label{lem:bernoulli-balance}
+\lean{Arnold2026Optimal.oneSidedBernoulliParam_mem_Ioo, Arnold2026Optimal.klBer_oneSidedBernoulliParam, Arnold2026Optimal.klBer_zero_one_half}
+\leanok
+Let $m \in (0,1)$ and $\eps_1^\star = (1 + (1-m)\, m^{m/(1-m)})^{-1}$. Then $\eps_1^\star \in (m,1)$ and $\mathrm{kl}(m,\eps_1^\star) = \mathrm{kl}(1,\eps_1^\star)$. Also $\mathrm{kl}(0,1/2) = \mathrm{kl}(1,1/2)$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+Let $r = m^{m/(1-m)} \in (0,1)$. The inequality $\eps_1^\star > m$ is $(1-m) r < (1-m)/m$. As $1 - \eps_1^\star = (1-m)\, r\, \eps_1^\star$, we get $\mathrm{kl}(m,\eps_1^\star) = m \log m - (1-m) \log r - \log \eps_1^\star = -\log \eps_1^\star = \mathrm{kl}(1,\eps_1^\star)$. The last claim is the symmetry $\mathrm{kl}(1-p,1-q) = \mathrm{kl}(p,q)$.
+\end{proof}
 
 \begin{example}
 \label{ex:bernoulli}
+\uses{def:bernoulli-bet}
 \lean{Arnold2026Optimal.example_1}
 \leanok
 Testing a Bernoulli: the e-variables, the GRO e-variables, the trivial GROW and the REGROW e-variables $Z_{\eps_1^\star}$ and $Z_{1/2}$ \cite[Example 1]{AC26}.
 \end{example}
 
 \begin{proof}
-Direct computation on $\{0,1\}$; concavity of $\mu \mapsto -\mathrm{kl}(\mu, \eps)$ and monotonicity in $\eps$.
+\uses{lem:bernoulli-evar, lem:bernoulli-epower, lem:bernoulli-grow, lem:bernoulli-regrow, lem:bernoulli-balance}
+\leanok
+The null mean $\mu_0$ is in the closure of both sets $T$, and Lemma~\ref{lem:bernoulli-grow} gives GROW. For REGROW, Lemma~\ref{lem:bernoulli-regrow} applies with $a = \mu_0$ and $\eps' = \eps_1^\star$ in the one-sided problem, and with $a = 0$ and $\eps' = 1/2$ in the two-sided one, by Lemma~\ref{lem:bernoulli-balance}.
 \end{proof}
-
