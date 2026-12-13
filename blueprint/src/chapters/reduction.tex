@@ -1,45 +1,228 @@
 \chapter{The reduction to coin betting}
 \label{chap:reduction}
 
-Area A. Appendices B and C of \cite{AC26}. Library-shaped.
+Area A. Appendices B and C of \cite{AC26}, and the first steps of the proofs of its Appendix D. The results on worst-case e-powers and on convex envelopes are library-shaped.
+
+Throughout, $A < \mu_0 < B$, $\alpha_{\min} = (\mu_0-B)^{-1}$, $\alpha_{\max} = (\mu_0-A)^{-1}$, $E_\alpha(x) = 1+\alpha(x-\mu_0)$ and $f_\alpha = \log E_\alpha$, with $\log 0 = -\infty$.
+
+\section{Worst-case e-powers}
+
+\begin{definition}
+\label{def:worst-case}
+\lean{ProbabilityTheory.worstEPower, ProbabilityTheory.worstRelEPower, ProbabilityTheory.IsGROW, ProbabilityTheory.IsREGROW}
+\leanok
+For a null $\mathcal{P}$ and a set $\mathcal{Q}$ of alternatives, the worst-case e-power of $E$ is $\inf_{Q \in \mathcal{Q}} \E_Q[\log E]$ and its worst-case relative e-power is $\inf_{Q \in \mathcal{Q}} (\E_Q[\log E] - \mathrm{GRO}(Q))$. An e-variable is GROW, respectively REGROW, when it maximizes the first, respectively the second, among the e-variables for $\mathcal{P}$ \cite[(1), (2)]{AC26}.
+\end{definition}
+
+\begin{lemma}
+\label{lem:worst-case-mono}
+\uses{def:worst-case}
+\lean{ProbabilityTheory.worstEPower_mono, ProbabilityTheory.worstRelEPower_mono, ProbabilityTheory.worstEPower_anti, ProbabilityTheory.worstRelEPower_anti, ProbabilityTheory.IsEVar.worstEPower_le_iInf_maxEPower, ProbabilityTheory.IsEVar.worstRelEPower_nonpos}
+\leanok
+Both criteria are monotone in $E$ and antitone in $\mathcal{Q}$. For an e-variable, the first is at most $\inf_{Q\in\mathcal{Q}} \mathrm{GRO}(Q)$, and the second is at most $0$ if $\mathcal{Q}$ is not empty.
+\end{lemma}
+
+\begin{proof}
+\leanok
+Monotonicity of the logarithm and of the integral.
+\end{proof}
+
+\begin{lemma}
+\label{lem:complete-class}
+\uses{def:worst-case}
+\lean{ProbabilityTheory.maxEPower_eq_iSup_of_isCompleteClass, ProbabilityTheory.isGROW_iff_of_isCompleteClass, ProbabilityTheory.isREGROW_iff_of_isCompleteClass, ProbabilityTheory.coe_le_worstRelEPower_iff_of_isCompleteClass}
+\leanok
+Let $\mathcal{C}$ be a set of e-variables such that every e-variable is dominated by a member of $\mathcal{C}$. Then $\mathrm{GRO}(Q) = \sup_{E\in\mathcal{C}} \E_Q[\log E]$, and an e-variable is GROW, respectively REGROW, exactly when its criterion is at least that of every member of $\mathcal{C}$. If $E$ has no infinite e-power, a real $c$ is a lower bound on its worst-case relative e-power exactly when $c + \E_Q[\log E'] \le \E_Q[\log E]$ for all $Q\in\mathcal{Q}$ and $E'\in\mathcal{C}$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:worst-case-mono}
+Monotonicity in $E$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:grow-criteria}
+\uses{def:worst-case}
+\lean{ProbabilityTheory.IsEVar.isGROW_of_eintegral_log_eq_maxEPower, ProbabilityTheory.worstEPower_eq_maxEPower, ProbabilityTheory.IsEVar.isREGROW_of_eintegral_log_sum_smul_eq_maxEPower}
+\leanok
+An e-variable that attains $\mathrm{GRO}(Q)$ at an alternative $Q$ minimizing its e-power is GROW. An e-variable that attains $\mathrm{GRO}$ at a finite mixture of alternatives with finite $\mathrm{GRO}$, and whose relative e-power at each of them is its worst case, is REGROW. No relative entropy has to be finite.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:worst-case-mono}
+For the second claim, if $E'$ had a larger worst-case relative e-power than $E$, then averaging over the mixture would give it a larger e-power there.
+\end{proof}
+
+\begin{lemma}
+\label{lem:grow-transport}
+\uses{def:worst-case}
+\lean{ProbabilityTheory.isGROW_mapNull_iff, ProbabilityTheory.isREGROW_mapNull_iff}
+\leanok
+For a measurable equivalence $e$, $E$ is GROW, respectively REGROW, for the images of $\mathcal{P}$ and $\mathcal{Q}$ by $e$ exactly when $E\circ e$ is for $\mathcal{P}$ and $\mathcal{Q}$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The e-variables, the e-powers and $\mathrm{GRO}$ are transported by $e$.
+\end{proof}
+
+\section{The coin-betting class}
 
 \begin{proposition}
 \label{prp:coin-betting}
-Every e-variable for the laws on $[A,B]$ with mean $\mu_0 \in (A,B)$ is dominated pointwise by a coin-betting e-variable $E_\alpha$, $\alpha \in [(\mu_0-B)^{-1}, (\mu_0-A)^{-1}]$ \cite[Proposition 1]{AC26}, \cite[Theorem 1]{Cle25}.
+\lean{Arnold2026Optimal.isEVar_meanLaws_singleton_iff, Arnold2026Optimal.isEVar_coinBet_singleton_iff, Arnold2026Optimal.isCompleteClass_coinBet_singleton}
+\leanok
+Every e-variable for the laws on $[A,B]$ with mean $\mu_0 \in (A,B)$ is dominated pointwise by a coin-betting e-variable $E_\alpha$, $\alpha \in [\alpha_{\min}, \alpha_{\max}]$ \cite[Proposition 1]{AC26}, \cite[Theorem 1]{Cle25}. The function $E_\alpha$ is an e-variable exactly for these $\alpha$.
 \end{proposition}
 
 \begin{proof}
-LMLExplore's characterization of the e-variables of constraint nulls, or the affine map onto $[0,1]$ and \texttt{isEVar\_meanEqNull\_iff}.
+\leanok
+The affine map from $[0,1]$ onto $[A,B]$ and LMLExplore's \texttt{isEVar\_meanEqNull\_iff}. If $E_\alpha \le E_\beta$ on $[A,B]$, the values at $A$ and $B$ give $\alpha=\beta$.
 \end{proof}
 
 \begin{corollary}
 \label{cor:one-sided}
-\uses{prp:coin-betting}
-Every e-variable for the laws on $[A,B]$ with mean at most $\mu_0$ is dominated by some $E_\alpha$ with $\alpha \in [0, (\mu_0-A)^{-1}]$ \cite[Corollary 1]{AC26}.
+\lean{Arnold2026Optimal.isEVar_meanLaws_Iic_iff, Arnold2026Optimal.isEVar_coinBet_Iic_iff, Arnold2026Optimal.isCompleteClass_coinBet_Iic}
+\leanok
+Every e-variable for the laws on $[A,B]$ with mean at most $\mu_0$ is dominated by some $E_\alpha$ with $\alpha \in [0, \alpha_{\max}]$ \cite[Corollary 1]{AC26}. The function $E_\alpha$ is an e-variable exactly for these $\alpha$.
 \end{corollary}
 
 \begin{proof}
-\uses{prp:coin-betting}
-The null is the union of the nulls with mean $\mu \le \mu_0$; point masses rule out $\alpha < 0$.
+\leanok
+As Proposition~\ref{prp:coin-betting}, with \texttt{isEVar\_meanLeNull\_iff}.
+\end{proof}
+
+\section{Convex envelopes}
+
+\begin{definition}
+\label{def:convex-envelope}
+\lean{LMLExplore.convexEnvelope}
+\leanok
+The convex envelope of $f : V \to [-\infty,+\infty]$ at $x$ is the infimum of the real $r$ with $(x,r)$ in the convex hull of the epigraph of $f$ \cite[\S 5]{Roc70}.
+\end{definition}
+
+\begin{lemma}
+\label{lem:convex-minorant}
+\uses{def:convex-envelope}
+\lean{LMLExplore.convex_epigraph_convexEnvelope, LMLExplore.convexEnvelope_le, LMLExplore.le_convexEnvelope_iff, LMLExplore.convexEnvelope_eq_self_iff}
+\leanok
+The convex envelope is the greatest convex minorant of $f$, equal to $f$ exactly when $f$ is convex.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The convex hull is the smallest convex set that contains the epigraph.
+\end{proof}
+
+\begin{lemma}
+\label{lem:caratheodory-cost}
+\lean{LMLExplore.exists_affineIndependent_sum_smul_eq_sum_mul_le, LMLExplore.exists_fin_sum_smul_eq_sum_mul_le}
+\leanok
+In dimension $d$, a convex combination $\sum_i w_i z_i$ is a convex combination of $d+1$ of the points $z_i$ with at most the same cost $\sum_i w_i c_i$ \cite[Corollary 17.1.5]{Roc70}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+While the charged points are affinely dependent, move the weights along an affine relation, in the direction that does not increase the cost, until one of them vanishes.
+\end{proof}
+
+\begin{lemma}
+\label{lem:envelope-points}
+\uses{def:convex-envelope}
+\lean{LMLExplore.convexEnvelope_lt_iff_exists_sum, LMLExplore.convexEnvelope_eq_iInf_sum, LMLExplore.convexEnvelope_eq_iInf_add, LMLExplore.convexEnvelope_sum_smul_eq_of_affineIndependent, LMLExplore.convexEnvelope_eq_chord}
+\leanok
+In dimension $d$, the convex envelope at $x$ is the infimum of $\sum_i w_i f(y_i)$ over the convex combinations $x = \sum_i w_i y_i$ of $d+1$ points. For $f$ concave on a simplex, it is the affine interpolation of the values at the vertices.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:convex-minorant, lem:caratheodory-cost}
+A point of the convex hull of the epigraph is a convex combination of points $(y_i, r_i)$ with $f(y_i) \le r_i$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:envelope-laws}
+\uses{def:convex-envelope}
+\lean{LMLExplore.convexEnvelope_integral_le_eintegral, LMLExplore.le_eintegral_of_convex_epigraph, LMLExplore.convexEnvelope_extend_eq_iInf_eintegral, LMLExplore.convexEnvelope_eq_iInf_eintegral}
+\leanok
+In finite dimension and for a Borel $f$, the convex envelope at $x$ is the infimum of $\E_Q[f]$ over the laws $Q$ of mean $x$ for which this mean is defined. In particular, Jensen's inequality holds for a convex $f$ with infinite values and no continuity.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:envelope-points}
+For $f_n = \max(f,-n)$, the mean of $(X, f_n(X))$ is in the convex hull of the epigraph, since in finite dimension a convex set contains the means of its laws. Let $n \to \infty$. Conversely, a convex combination is the mean under a finitely supported law.
 \end{proof}
 
 \begin{lemma}
 \label{lem:c-envelope}
+\uses{def:convex-envelope}
+\lean{Arnold2026Optimal.cEnvelope, Arnold2026Optimal.cEnvelope_eq_convexEnvelope, Arnold2026Optimal.cEnvelope_le, Arnold2026Optimal.monotoneOn_cEnvelope, Arnold2026Optimal.antitoneOn_cEnvelope, Arnold2026Optimal.cEnvelope_eq_self_of_convexOn, Arnold2026Optimal.cEnvelope_eq_chord_of_concaveOn, Arnold2026Optimal.cEnvelope_eq_iInf_chord}
+\leanok
 The c-envelope $f^c(x) = \inf\{\E_Q f : \E_Q X = x\}$ is below $f$, monotone with $f$, equal to $f$ for convex $f$, linear between $A$ and $B$ for concave $f$, and the infimum of two-point chords \cite[Lemma 1]{AC26}.
 \end{lemma}
 
 \begin{proof}
-As in \cite[Appendix C]{AC26}: point masses, mixtures with $\delta_A$, Jensen, and the double integral over the two sides of the mean.
+\leanok
+\uses{lem:convex-minorant, lem:envelope-points, lem:envelope-laws}
+By Lemma~\ref{lem:envelope-laws}, $f^c$ is the convex envelope of the extension of $f$ by $+\infty$ off $[A,B]$. For the monotonicity, an affine contraction towards $A$, or $B$, that does not increase $f$ does not increase its envelope.
 \end{proof}
+
+\section{The reduction}
 
 \begin{lemma}
 \label{lem:reduction}
-\uses{prp:coin-betting, lem:c-envelope}
-The largest e-power under $Q$ is $\sup_\beta \E_Q[f_\beta]$, and the worst-case (relative) e-power of an e-variable is at most that of a dominating coin-betting e-variable; so GROW and REGROW reduce to the betting parameter, with the c-envelopes.
+\uses{def:worst-case, prp:coin-betting, cor:one-sided}
+\lean{Arnold2026Optimal.maxEPower_meanLaws_singleton, Arnold2026Optimal.maxEPower_meanLaws_Iic, Arnold2026Optimal.isGROW_coinBet_singleton_iff, Arnold2026Optimal.isREGROW_coinBet_singleton_iff, Arnold2026Optimal.isGROW_coinBet_Iic_iff, Arnold2026Optimal.isREGROW_coinBet_Iic_iff}
+\leanok
+For the null of mean $\mu_0$, $\mathrm{GRO}(Q) = \sup_\beta \E_Q[f_\beta]$, and $E_\alpha$ is GROW, respectively REGROW, exactly when $\alpha$ maximizes the criterion of $E_\beta$ over $\beta \in [\alpha_{\min},\alpha_{\max}]$. The same holds for the null of a mean at most $\mu_0$, with $\beta\in[0,\alpha_{\max}]$.
 \end{lemma}
 
 \begin{proof}
-\uses{prp:coin-betting, cor:one-sided}
-Monotonicity of the logarithm.
+\leanok
+\uses{lem:complete-class}
+Lemma~\ref{lem:complete-class} for the complete classes of Proposition~\ref{prp:coin-betting} and Corollary~\ref{cor:one-sided}.
 \end{proof}
 
+\begin{lemma}
+\label{lem:epower-chord}
+\uses{def:worst-case, prp:coin-betting}
+\lean{Arnold2026Optimal.endpointLaw, Arnold2026Optimal.endpointLaw_mem_meanLaws, Arnold2026Optimal.eintegral_endpointLaw, Arnold2026Optimal.eintegral_endpointLaw_le, Arnold2026Optimal.eintegral_log_coinBet_endpointLaw_le, Arnold2026Optimal.worstEPower_coinBet_singleton}
+\leanok
+For $\alpha\in[\alpha_{\min},\alpha_{\max}]$, the worst-case e-power of $E_\alpha$ over the laws of mean $\mu\in[A,B]$ is $\frac{B-\mu}{B-A}f_\alpha(A) + \frac{\mu-A}{B-A}f_\alpha(B)$, attained by the law on $\{A,B\}$ of mean $\mu$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:envelope-points, lem:envelope-laws}
+$f_\alpha$ is concave, so its convex envelope is its chord.
+\end{proof}
+
+\begin{lemma}
+\label{lem:regrow-lower}
+\uses{def:worst-case, def:FG}
+\lean{Arnold2026Optimal.add_eintegral_log_coinBet_le, Arnold2026Optimal.logBetRatio_add_eintegral_log_coinBet_le, Arnold2026Optimal.logBetRatioChord_add_eintegral_log_coinBet_le, Arnold2026Optimal.coe_le_worstRelEPower_coinBet_singleton, Arnold2026Optimal.coe_le_worstRelEPower_coinBet_Iic}
+\leanok
+Let $\alpha\in(\alpha_{\min},\alpha_{\max})$ and let $Q$ be a law on $[A,B]$ of mean $\mu$. If an affine function equal to $c$ at $\mu$ is below $F_{\alpha,\beta}$ where $E_\beta>0$, then $c + \E_Q[f_\beta] \le \E_Q[f_\alpha]$. This holds with $c = F_{\alpha,\beta}(\mu)$ if $F_{\alpha,\beta}$ is convex where $E_\beta > 0$, and with $c = G_{\alpha,\beta}(\mu)$ if it is concave on $[A,B]$. If $c$ does not depend on $\beta$ and on the mean $\mu$ of the alternatives, it is a lower bound on the worst-case relative e-power of $E_\alpha$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:complete-class, prp:coin-betting, cor:one-sided, lem:envelope-laws, lem:bet-pos, lem:FG-chord}
+If $\E_Q[f_\beta] = -\infty$ there is nothing to prove. Otherwise $E_\beta>0$ almost surely, and one integrates the affine bound, or applies Jensen's inequality of Lemma~\ref{lem:envelope-laws}.
+\end{proof}
+
+\begin{lemma}
+\label{lem:regrow-upper}
+\uses{def:worst-case, def:FG, lem:epower-chord}
+\lean{Arnold2026Optimal.worstRelEPower_le_sub, Arnold2026Optimal.worstRelEPower_coinBet_le_logBetRatio, Arnold2026Optimal.worstRelEPower_coinBet_le_logBetRatioChord, Arnold2026Optimal.worstEPower_coinBet_eq_bot, Arnold2026Optimal.worstRelEPower_coinBet_eq_bot}
+\leanok
+For every e-variable $E_\beta$, the worst-case relative e-power of $E_\alpha$ is at most $F_{\alpha,\beta}(x)$ if the point mass $\delta_x$ is an alternative, and at most $G_{\alpha,\beta}(\mu)$ if the law on $\{A,B\}$ of mean $\mu$ is. Both criteria are $-\infty$ if $E_\alpha$ vanishes at a point charged by an alternative.
+\end{lemma}
+
+\begin{proof}
+\leanok
+$\mathrm{GRO}(Q) \ge \E_Q[f_\beta]$.
+\end{proof}

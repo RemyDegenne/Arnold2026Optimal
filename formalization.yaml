@@ -56,6 +56,9 @@ status:
     ForLMLExplore/EValues/Numeraire/WorstCase.lean.
     Phase 2: Example 1 proved (2026-12-13). Remark 1 proved, with the properties of the functions F
     and G in AC2026/LogBetRatio.lean (2026-12-13).
+    Proposition 1, Corollary 1, Lemma 1 and the reduction of GROW and REGROW to the betting parameter
+    proved, with the bounds on the e-powers that Theorems 1 and 2 need, in AC2026/CoinBetting.lean,
+    AC2026/CEnvelope.lean and AC2026/EPower.lean (2026-12-13).
   sorry_count: 5
   sorry_in_definitions: 0
 

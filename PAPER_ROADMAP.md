@@ -12,9 +12,9 @@ Paper: RemyDegenne/Arnold2026Optimal · LMLExplore fa6a0a4b7bfe · LMLRoadmaps a
 | R4 | The null of a mean in a set | exists | `ProbabilityTheory.meanNull` | – | |
 | R5 | The e-variables and the largest e-power of the image of a null by a measurable equivalence | exists | `MeasurableEquiv.maxEPower_map_eq` | – | |
 | R6 | The relative entropy between Bernoulli laws: finiteness, monotonicity and strict convexity in each argument | exists | `LMLExplore.klBer` | – | |
-| R7 | GROW and REGROW e-variables for a set of alternatives: monotonicity, reduction to a complete class, optimality criteria, transport by a measurable equivalence | staged | S1 | todo | `ForLMLExplore/EValues/Numeraire/WorstCase.lean` |
-| R8 | The convex envelope of a function and its representation by the laws of given mean | staged | S2 | todo | `ForLMLExplore/Analysis/Convex/Envelope.lean` |
-| R9 | Coin-betting e-variables on `[A, B]`: the complete classes for the mean equal to and at most `μ₀`, and `GRO(Q)` as a supremum over the betting parameter | paper | | todo | `AC2026/Defs.lean`, `AC2026/CoinBetting.lean` |
+| R7 | GROW and REGROW e-variables for a set of alternatives: monotonicity, reduction to a complete class, optimality criteria, transport by a measurable equivalence | staged | S1 | proved | `ForLMLExplore/EValues/Numeraire/WorstCase.lean`, `ForLMLExplore/MeasureTheory/Integral/EReal.lean` |
+| R8 | The convex envelope of a function and its representation by the laws of given mean | staged | S2 | proved | `ForLMLExplore/Analysis/Convex/Envelope.lean`, `ForLMLExplore/Analysis/Convex/Caratheodory.lean`, `ForLMLExplore/Data/EReal/BigOperators.lean`, `ForLMLExplore/MeasureTheory/Integral/EReal.lean` |
+| R9 | Coin-betting e-variables on `[A, B]`: the complete classes for the mean equal to and at most `μ₀`, and `GRO(Q)` as a supremum over the betting parameter | paper | | proved | `AC2026/Defs.lean`, `AC2026/CoinBetting.lean`, `AC2026/EPower.lean`, `AC2026/CEnvelope.lean` |
 | R10 | The functions `F` and `G` of two betting parameters: monotonicity, convexity and concavity, and the equations that define the REGROW parameters | paper | | proved | `AC2026/LogBetRatio.lean` |
 | R11 | Testing a Bernoulli (Example 1) | paper | | proved | `AC2026/Example1.lean` |
 | R12 | Testing a mean against a mean (Theorem 1 (a)) | paper | | todo | `AC2026/Theorem1A.lean` |
@@ -42,21 +42,21 @@ Paper: RemyDegenne/Arnold2026Optimal · LMLExplore fa6a0a4b7bfe · LMLRoadmaps a
   EValues 1.4. The paper project `RemyDegenne/Clerico2026Sequential` ports it in the pull request
   #920 of LMLExplore, open on 2026-12-13 (`ProbabilityTheory.isEVar_meanNull_iff`). It must not be
   ported from here. If it is merged before the final bump, R9 can be derived from it.
-- R7: the definitions and the file are in place, with no `sorry`; the item stays `todo` until the
-  file has the results that its title lists. `ProbabilityTheory.worstCaseGrowth` of
-  `LMLExplore.EValues.Numeraire.Grow` is the version for the Bayes marginals of a set of priors with
-  a real offset, as EValues 1.6 specifies it, so R7 adds to it and does not change it: no
-  `refactor`. It is not a `target` either. The theorem of EValues 1.6 assumes that the alternatives
-  are at finite relative entropy from the minimizing one, which fails here: for the mean equal to
-  `μ₁`, the worst alternative of GROW is the law on `{A, B}`, and `δ_{μ₁}` is singular to it.
+- R7: `ProbabilityTheory.worstCaseGrowth` of `LMLExplore.EValues.Numeraire.Grow` is the version for
+  the Bayes marginals of a set of priors with a real offset, as EValues 1.6 specifies it, so R7 adds
+  to it and does not change it: no `refactor`. `ProbabilityTheory.worstEPower_image_kernel` and
+  `ProbabilityTheory.worstRelEPower_image_kernel` relate the two. It is not a `target` either. The
+  theorem of EValues 1.6 assumes that the alternatives are at finite relative entropy from the
+  minimizing one, which fails here: for the mean equal to `μ₁`, the worst alternative of GROW is the
+  law on `{A, B}`, and `δ_{μ₁}` is singular to it.
 - R7: the complete classes are LMLExplore's `Filter.IsCompleteClass ⊤`. The transport by the
   reflection `x ↦ A + B - x` gives R15 from R12 and R13; it uses R5 and
   `ProbabilityTheory.isEVar_mapNull_iff`.
-- R8: [AC26, Lemma 1]. For a real-valued Borel `f`, LMLExplore's
-  `MeasureTheory.mem_convexHull_range_iff`, applied to `x ↦ (x, f x)`, says that the points
-  `(∫ x ∂Q, ∫ f ∂Q)` fill the convex hull of the graph of `f`; with Carathéodory's theorem
-  (`LMLExplore.exists_stdSimplex_fin_of_mem_convexHull`) it replaces the double integral of
-  [AC26, Appendix C].
+- R8: [AC26, Lemma 1], for functions with values in `EReal` on a finite-dimensional space; the lemma
+  itself is in `AC2026/CEnvelope.lean`. The mean of `(X, f X)` is in the convex hull of the epigraph
+  by LMLExplore's `Convex.integral_mem_of_finiteDimensional`, and Carathéodory's theorem with a
+  linear cost gives the formula with `d + 1` points: they replace the double integral of
+  [AC26, Appendix C]. Of S2, the biconjugate is not done: the paper does not need it.
 - R8 does not block R12–R15. Their lower bounds on `𝔼_Q F_{α,β}` need only Jensen's inequality when
   `F_{α,β}` is convex and the chord between `A` and `B` when it is concave. The paper uses the
   two-point formula in one place, the case `β ≤ 0` of Theorem 1 (a), which has a shorter argument:

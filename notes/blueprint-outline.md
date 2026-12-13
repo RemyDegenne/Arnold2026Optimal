@@ -91,3 +91,32 @@ A, B and the chapter on `F` and `G` start in parallel; C, D and E need A and the
   `c = μ₁`, and of Theorem 1 (b), with `c = B`; its mirror image gives those of Theorem 2.
 - The values of REGROW are `-log (1 + q r)` in Theorem 1 (b) (`logBetRatio_oneSidedRegrowParam`) and
   `-log 2` in Theorem 1 (c) (`logBetRatio_twoSidedRegrowParam_left`, `_right`).
+
+## Using the reduction to coin betting
+
+`AC2026/CoinBetting.lean` and `AC2026/EPower.lean` turn Theorems 1 (a)-(c) into real analysis on `F`
+and `G`. With `S` the null of mean `μ₀` (the `_Iic` variants are for a mean at most `μ₀`):
+
+- `isGROW_coinBet_singleton_iff` and `isREGROW_coinBet_singleton_iff` reduce GROW and REGROW to
+  comparing `E_β` with `E_α`, for `β ∈ [α_min, α_max]`. They include that `E_α` is an e-variable only
+  for such `α`, which the uniqueness claims need, since these quantify over every real `α`.
+- **GROW.** `worstEPower_coinBet_singleton` is the worst-case e-power over the laws of mean `μ`, the
+  chord of `f_α`; `worstEPower_coinBet_eq_bot` is the case where `E_α` vanishes at a charged point.
+- **REGROW, lower bound at `α_R`.** `coe_le_worstRelEPower_iff_of_isCompleteClass`, then for each `β`
+  `logBetRatio_add_eintegral_log_coinBet_le` when `F_{α,β}` is convex,
+  `logBetRatioChord_add_eintegral_log_coinBet_le` when it is concave on `[A, B]`, or
+  `add_eintegral_log_coinBet_le` with any affine minorant. For `β ≤ 0` in Theorem 1 (a), add the chord
+  of `f_α` and the tangent of `-f_β` at `μ₁` (note R8 of `PAPER_ROADMAP.md`). For Theorem 1 (c), a
+  constant minorant (`s = 0`) is enough, and `coe_le_worstRelEPower_coinBet_singleton` applies at once.
+- **REGROW, upper bound at the other `α`.** `worstRelEPower_coinBet_le_logBetRatio` at a point mass,
+  `worstRelEPower_coinBet_le_logBetRatioChord` at a law on `{A, B}`, and
+  `worstRelEPower_coinBet_eq_bot` at `α_min` and `α_max`.
+- **Theorem 2.** `isGROW_mapNull_iff` and `isREGROW_mapNull_iff`, for the reflection
+  `x ↦ A + B - x` of `[A, B]`.
+
+## Equation numbers
+
+The equation numbers of [AC26] are those of the compiled `source/arXiv.tex`: (1) GROW, (2) REGROW,
+(5) `E_α`, (6) `α_min` and `α_max`, (7) `α_G`, (8) `α̃`, (9) `α̂`, (12) the c-envelope, (13) its formula
+with two points. Phase 1 had cited (5)-(9) as (3)-(7); the docstrings are corrected (2026-12-13), but
+the frozen comparator challenges keep the old numbers in theirs, which comparator does not read.

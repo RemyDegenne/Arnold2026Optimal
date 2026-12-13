@@ -10,7 +10,7 @@ public import Arnold2026Optimal.AC2026.LogBetRatio
 /-!
 # Remark 1: the one-sided REGROW parameter
 
-The REGROW parameter `α̃` of the one-sided problem [AC26, (6)] lies in `(α_G, α_max)` and is the
+The REGROW parameter `α̃` of the one-sided problem [AC26, (8)] lies in `(α_G, α_max)` and is the
 unique solution there of `F_{α̃, α_max}(B) = G_{α̃, α_G}(μ₁)`, where `α_max = (μ₀ - A)⁻¹`
 [AC26, Remark 1]. As in Theorem 1 (a), `α = α_max` is not a solution under the paper's conventions.
 

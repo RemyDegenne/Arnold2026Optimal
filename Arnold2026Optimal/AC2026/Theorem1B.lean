@@ -12,7 +12,7 @@ public import Arnold2026Optimal.AC2026.Defs
 
 For the laws on `[A, B]` with mean at most `μ₀` against those with mean larger than `μ₁ > μ₀`, the
 GROW e-variable is `E_{α_G}`, with `α_G` as in Theorem 1 (a), and the REGROW e-variable is `E_{α̃}`
-for the explicit `α̃ = oneSidedRegrowParam A B μ₀ μ₁ ∈ (0, α_max)` of [AC26, (6)]
+for the explicit `α̃ = oneSidedRegrowParam A B μ₀ μ₁ ∈ (0, α_max)` of [AC26, (8)]
 [AC26, Theorem 1 (b)]. Each is the only GROW, respectively REGROW, e-variable among the
 coin-betting ones.
 

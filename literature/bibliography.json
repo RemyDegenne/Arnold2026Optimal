@@ -13,5 +13,36 @@
     },
     "identifiers": {"arxiv": "2601.11347"},
     "version": "v2"
+  },
+  "GdHK24": {
+    "uri": "https://doi.org/10.1093/jrsssb/qkae011",
+    "citation": {
+      "id": "GdHK24",
+      "type": "article-journal",
+      "title": "Safe testing",
+      "author": [
+        {"family": "Grünwald", "given": "Peter"},
+        {"family": "de Heide", "given": "Rianne"},
+        {"family": "Koolen", "given": "Wouter M."}
+      ],
+      "container-title": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+      "volume": "86",
+      "issued": {"date-parts": [[2024]]},
+      "DOI": "10.1093/jrsssb/qkae011"
+    },
+    "identifiers": {"arxiv": "1906.07801"},
+    "version": "v5"
+  },
+  "Roc70": {
+    "uri": "https://doi.org/10.1515/9781400873173",
+    "citation": {
+      "id": "Roc70",
+      "type": "book",
+      "title": "Convex Analysis",
+      "author": [{"family": "Rockafellar", "given": "R. Tyrrell"}],
+      "publisher": "Princeton University Press",
+      "issued": {"date-parts": [[1970]]},
+      "DOI": "10.1515/9781400873173"
+    }
   }
 }
