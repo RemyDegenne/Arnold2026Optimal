@@ -2,6 +2,7 @@ module  -- shake: keep-all --deprecated_module: ignore
 
 public import Arnold2026Optimal.AC2026.Defs
 public import Arnold2026Optimal.AC2026.Example1
+public import Arnold2026Optimal.AC2026.LogBetRatio
 public import Arnold2026Optimal.AC2026.Remark1
 public import Arnold2026Optimal.AC2026.Theorem1A
 public import Arnold2026Optimal.AC2026.Theorem1B

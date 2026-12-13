@@ -3,6 +3,37 @@
 
 Area D.
 
+\begin{lemma}
+\label{lem:one-sided-param}
+\uses{def:FG, lem:grow-param}
+\lean{Arnold2026Optimal.one_add_oneSidedRegrowParam_mul_sub_left, Arnold2026Optimal.one_add_oneSidedRegrowParam_mul_sub_right, Arnold2026Optimal.oneSidedRegrowParam_mem_Ioo, Arnold2026Optimal.logBetRatio_oneSidedRegrowParam, Arnold2026Optimal.logBetRatioChord_oneSidedRegrowParam}
+\leanok
+Let $p = \frac{\mu_1-A}{B-A}$, $q = 1-p$, $r = p^{p/q}$, and let $\tilde\alpha$ be the parameter of \cite[(6)]{AC26}. The bet with parameter $\tilde\alpha$ is $\frac{(B-\mu_1)r}{(B-\mu_0)(1+qr)}$ at $A$ and $\frac{B-A}{(\mu_0-A)(1+qr)}$ at $B$. Moreover $\tilde\alpha\in(\alpha_G,\alpha_{\max})$ and
+\[
+F_{\tilde\alpha,\alpha_{\max}}(B) = G_{\tilde\alpha,\alpha_G}(\mu_1) = -\log(1+qr).
+\]
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:bet-pos, lem:grow-param}
+The two values of the bet are a direct computation. The one at $A$ is positive, so $\tilde\alpha<\alpha_{\max}$, and it is smaller than $\frac{B-\mu_1}{B-\mu_0}$, the value for $\alpha_G$, since $r<1<1+qr$, so $\tilde\alpha>\alpha_G$. The ratios of the bets with parameters $\tilde\alpha$ and $\alpha_G$ are $\frac{r}{1+qr}$ at $A$ and $\frac{1}{p(1+qr)}$ at $B$, and $q\log r = p\log p$.
+\end{proof}
+
+\begin{remark}
+\label{rem:one-sided}
+\uses{def:FG}
+\lean{Arnold2026Optimal.remark_1}
+\leanok
+The explicit one-sided REGROW parameter is the unique solution in $(\alpha_G, \alpha_{\max})$ of $F_{\alpha,\alpha_{\max}}(B) = G_{\alpha,\alpha_G}(\mu_1)$ \cite[Remark 1]{AC26}.
+\end{remark}
+
+\begin{proof}
+\leanok
+\uses{lem:one-sided-param, lem:regrow-equation}
+Lemma~\ref{lem:one-sided-param} gives the solution, and Lemma~\ref{lem:regrow-equation} for $c=B$ its uniqueness.
+\end{proof}
+
 \begin{theorem}
 \label{thm:one-sided}
 \lean{Arnold2026Optimal.theorem_1_b}
@@ -11,18 +42,6 @@ GROW and REGROW e-variables for the mean at most $\mu_0$ against the mean larger
 \end{theorem}
 
 \begin{proof}
-\uses{lem:reduction, lem:c-envelope, cor:one-sided, rem:one-sided}
+\uses{lem:reduction, lem:c-envelope, cor:one-sided, rem:one-sided, lem:bet-pos, lem:F-mono-param, lem:F-mono, lem:F-convex, lem:FG-chord, lem:G-max, lem:G-mono-param}
 As Theorem~\ref{thm:point}, with the infimum over $\mu > \mu_1$ and Corollary~\ref{cor:one-sided}.
 \end{proof}
-
-\begin{remark}
-\label{rem:one-sided}
-\lean{Arnold2026Optimal.remark_1}
-\leanok
-The explicit one-sided REGROW parameter is the unique solution in $(\alpha_G, \alpha_{\max})$ of $F_{\alpha,\alpha_{\max}}(B) = G_{\alpha,\alpha_G}(\mu_1)$ \cite[Remark 1]{AC26}.
-\end{remark}
-
-\begin{proof}
-Direct calculation; strict monotonicity of both sides.
-\end{proof}
-

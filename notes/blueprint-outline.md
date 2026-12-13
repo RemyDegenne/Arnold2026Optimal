@@ -52,6 +52,7 @@ Written 2026-12-13, on LMLExplore `fa6a0a4`.
 | Chapter | Area | Results |
 |---|---|---|
 | `reduction.tex` | A | Proposition 1 and Corollary 1 on `[A, B]`, Lemma 1 (c-envelopes), the reduction of GROW and REGROW to the coin-betting parameters |
+| `logbetratio.tex` | C–F | The functions `F` and `G`: positivity of the bets, monotonicity, convexity, the maximum of `G` at `α_G`, the equations of the REGROW parameters (added 2026-12-13) |
 | `bernoulli.tex` | B | Example 1 |
 | `point.tex` | C | Theorem 1 (a) |
 | `onesided.tex` | D | Theorem 1 (b), Remark 1 |
@@ -74,4 +75,19 @@ Written 2026-12-13, on LMLExplore `fa6a0a4`.
 
 ## Dependencies
 
-A and B start in parallel; C, D and E need A and are independent of each other; F needs C and D.
+A, B and the chapter on `F` and `G` start in parallel; C, D and E need A and the chapter on `F` and
+`G`, and are independent of each other; F needs C and D. Remark 1 needs only the chapter on `F` and
+`G`.
+
+## Using the results on `F` and `G`
+
+`AC2026/LogBetRatio.lean` is real analysis, with no measure:
+
+- The results on `x ↦ F_{α,β}(x)` hold on any set where the bets are positive. For `β = α_max` this
+  excludes `A`, where the bet `E_{α_max}` vanishes: take `s = Ioc A B` and treat the laws that charge
+  `A` separately, since their e-power is `-∞` for `E_{α_max}`. The same holds for `α_min` at `B`.
+- The results on `G_{α,β}` need `α, β` in the open interval `(α_min, α_max)`.
+- `existsUnique_logBetRatio_eq_logBetRatioChord` gives the REGROW parameters of Theorem 1 (a), with
+  `c = μ₁`, and of Theorem 1 (b), with `c = B`; its mirror image gives those of Theorem 2.
+- The values of REGROW are `-log (1 + q r)` in Theorem 1 (b) (`logBetRatio_oneSidedRegrowParam`) and
+  `-log 2` in Theorem 1 (c) (`logBetRatio_twoSidedRegrowParam_left`, `_right`).

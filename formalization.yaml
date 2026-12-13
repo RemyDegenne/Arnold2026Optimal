@@ -54,8 +54,9 @@ status:
     Arnold2026Optimal/AC2026/, listed in alignment.statements with their blueprint labels; the
     objects are in AC2026/Defs.lean, and GROW and REGROW for a set of alternatives in
     ForLMLExplore/EValues/Numeraire/WorstCase.lean.
-    Phase 2: Example 1 proved (2026-12-13).
-  sorry_count: 6
+    Phase 2: Example 1 proved (2026-12-13). Remark 1 proved, with the properties of the functions F
+    and G in AC2026/LogBetRatio.lean (2026-12-13).
+  sorry_count: 5
   sorry_in_definitions: 0
 
 automation:
@@ -111,7 +112,7 @@ alignment:
     - source: "rem:one-sided — Remark 1"
       lean: "Arnold2026Optimal.remark_1"
       module: "Arnold2026Optimal.AC2026.Remark1"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "thm:two-sided — Theorem 1 (c)"
       lean: "Arnold2026Optimal.theorem_1_c"

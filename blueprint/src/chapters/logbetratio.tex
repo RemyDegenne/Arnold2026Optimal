@@ -1,0 +1,184 @@
+\chapter{The log-ratio of two bets and its chord}
+\label{chap:logbetratio}
+
+Real analysis only, used by areas C, D, E and F. Let $A < \mu_0 < B$, $\alpha_{\min} = (\mu_0-B)^{-1}$ and $\alpha_{\max} = (\mu_0-A)^{-1}$. Every result on $F$ is stated on a set where the bets involved are positive, so that the conventions $\log 0 = -\infty$ and $0/0=1$ of \cite{AC26} play no role.
+
+\begin{definition}
+\label{def:FG}
+\lean{Arnold2026Optimal.logBetRatio, Arnold2026Optimal.logBetRatioChord}
+\leanok
+For betting parameters $\alpha,\beta$,
+\[
+F_{\alpha,\beta}(x) = \log\frac{1+\alpha(x-\mu_0)}{1+\beta(x-\mu_0)},
+\qquad
+G_{\alpha,\beta}(x) = \frac{(B-x)F_{\alpha,\beta}(A) + (x-A)F_{\alpha,\beta}(B)}{B-A}.
+\]
+\end{definition}
+
+\begin{lemma}
+\label{lem:bet-pos}
+\lean{Arnold2026Optimal.one_add_mul_sub_pos_of_mem_Ioo, Arnold2026Optimal.one_add_mul_sub_pos_of_mem_Ioc, Arnold2026Optimal.one_add_mul_sub_pos_of_mem_Ico, Arnold2026Optimal.one_add_mul_sub_pos_of_mem_Icc}
+\leanok
+The bet $1+\alpha(x-\mu_0)$ is positive on $[A,B]$ for $\alpha\in(\alpha_{\min},\alpha_{\max})$, on $(A,B]$ for $\alpha\in(\alpha_{\min},\alpha_{\max}]$, on $[A,B)$ for $\alpha\in[\alpha_{\min},\alpha_{\max})$, and on $(A,B)$ for $\alpha\in[\alpha_{\min},\alpha_{\max}]$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The bet is affine in $x$. At $A$ it is nonnegative exactly when $\alpha\le\alpha_{\max}$, and positive exactly when $\alpha<\alpha_{\max}$. At $B$ the same holds with $\alpha_{\min}\le\alpha$ and $\alpha_{\min}<\alpha$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:FG-algebra}
+\uses{def:FG, lem:bet-pos}
+\lean{Arnold2026Optimal.neg_logBetRatio, Arnold2026Optimal.logBetRatio_add, Arnold2026Optimal.logBetRatio_sub_neg_neg, Arnold2026Optimal.neg_logBetRatioChord, Arnold2026Optimal.logBetRatioChord_add, Arnold2026Optimal.logBetRatioChord_add_sub_neg_neg}
+\leanok
+$F_{\beta,\alpha} = -F_{\alpha,\beta}$ and $F_{\alpha,\beta}+F_{\beta,\gamma} = F_{\alpha,\gamma}$, and the same holds for $G$. Both functions are invariant under the reflection $x\mapsto A+B-x$, $\mu_0\mapsto A+B-\mu_0$, $\alpha\mapsto-\alpha$, $\beta\mapsto-\beta$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+$F_{\alpha,\beta}$ is the difference of the logarithms of the two bets, and $G_{\alpha,\beta}$ is linear in $F_{\alpha,\beta}$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:F-mono-param}
+\uses{def:FG}
+\lean{Arnold2026Optimal.strictMonoOn_logBetRatio_left, Arnold2026Optimal.strictAntiOn_logBetRatio_left, Arnold2026Optimal.strictMonoOn_logBetRatio_right, Arnold2026Optimal.strictAntiOn_logBetRatio_right}
+\leanok
+For $x>\mu_0$, $F_{\alpha,\beta}(x)$ is strictly increasing in $\alpha$ and strictly decreasing in $\beta$. For $x<\mu_0$ it is strictly decreasing in $\alpha$ and strictly increasing in $\beta$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:FG-algebra}
+Monotonicity of the logarithm.
+\end{proof}
+
+\begin{lemma}
+\label{lem:F-mono}
+\uses{def:FG}
+\lean{Arnold2026Optimal.strictMonoOn_logBetRatio, Arnold2026Optimal.monotoneOn_logBetRatio, Arnold2026Optimal.strictAntiOn_logBetRatio, Arnold2026Optimal.antitoneOn_logBetRatio, Arnold2026Optimal.monotone_logBetRatioChord, Arnold2026Optimal.antitone_logBetRatioChord}
+\leanok
+$F_{\alpha,\beta}$ is strictly increasing if $\beta<\alpha$ and strictly decreasing if $\alpha<\beta$ \cite[Appendix D]{AC26}. Hence $G_{\alpha,\beta}$ is nondecreasing if $\beta\le\alpha$ and nonincreasing if $\alpha\le\beta$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:FG-algebra, lem:bet-pos}
+Comparing the ratios of the bets at $x<y$ amounts to the sign of $(\alpha-\beta)(y-x)$. The slope of $G_{\alpha,\beta}$ is $(F_{\alpha,\beta}(B)-F_{\alpha,\beta}(A))/(B-A)$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:F-convex}
+\uses{def:FG}
+\lean{Arnold2026Optimal.convexOn_logBetRatio, Arnold2026Optimal.concaveOn_logBetRatio, Arnold2026Optimal.convexOn_logBetRatio_of_nonpos, Arnold2026Optimal.concaveOn_logBetRatio_of_nonpos, Arnold2026Optimal.concaveOn_logBetRatio_zero_right}
+\leanok
+$F_{\alpha,\beta}$ is convex for $0\le\alpha\le\beta$ and for $\beta\le\alpha\le0$, and concave for $0\le\beta\le\alpha$ and for $\alpha\le\beta\le0$ \cite[Appendix D]{AC26}. In particular $f_\alpha = F_{\alpha,0}$ is concave for every $\alpha$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:FG-algebra}
+The derivative is $F_{\alpha,\beta}'(x) = \frac{\alpha-\beta}{(1+\alpha(x-\mu_0))(1+\beta(x-\mu_0))}$. For $0\le\alpha\le\beta$ the numerator is nonpositive and the denominator is nondecreasing in $x$, so $F_{\alpha,\beta}'$ is nondecreasing. The other cases follow from $F_{\beta,\alpha}=-F_{\alpha,\beta}$ and the reflection.
+\end{proof}
+
+\begin{lemma}
+\label{lem:FG-chord}
+\uses{def:FG}
+\lean{Arnold2026Optimal.logBetRatioChord_le_logBetRatio, Arnold2026Optimal.logBetRatio_le_logBetRatioChord}
+\leanok
+On $[A,B]$, $G_{\alpha,\beta}\le F_{\alpha,\beta}$ where $F_{\alpha,\beta}$ is concave, and $F_{\alpha,\beta}\le G_{\alpha,\beta}$ where it is convex.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:FG-algebra}
+Definition of concavity, at $x = \frac{B-x}{B-A}A+\frac{x-A}{B-A}B$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:grow-param}
+\lean{Arnold2026Optimal.growParam_mem_Ioo, Arnold2026Optimal.strictMono_growParam, Arnold2026Optimal.exists_growParam_eq, Arnold2026Optimal.one_add_growParam_mul_sub_left, Arnold2026Optimal.one_add_growParam_mul_sub_right, Arnold2026Optimal.growParam_add_sub}
+\leanok
+Let $\alpha_G(\mu) = \frac{\mu-\mu_0}{(\mu_0-A)(B-\mu_0)}$. The map $\mu\mapsto\alpha_G(\mu)$ is an increasing bijection from $(A,B)$ onto $(\alpha_{\min},\alpha_{\max})$, with $\alpha_G(\mu_0)=0$. The bet with parameter $\alpha_G(\mu)$ is $\frac{B-\mu}{B-\mu_0}$ at $A$ and $\frac{\mu-A}{\mu_0-A}$ at $B$. The reflection changes the sign of $\alpha_G$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:bet-pos}
+Direct computation.
+\end{proof}
+
+\begin{lemma}
+\label{lem:G-max}
+\uses{def:FG, lem:grow-param}
+\lean{Arnold2026Optimal.logBetRatioChord_growParam_neg, Arnold2026Optimal.logBetRatioChord_le_growParam_left, Arnold2026Optimal.logBetRatioChord_growParam_right_le}
+\leanok
+For $\mu_1\in(A,B)$ and $\alpha_G = \alpha_G(\mu_1)$, $G_{\alpha,\alpha_G}(\mu_1)<0$ for every $\alpha\ne\alpha_G$ in $(\alpha_{\min},\alpha_{\max})$. Hence $\alpha\mapsto G_{\alpha,\beta}(\mu_1)$ has its maximum, and $\beta\mapsto G_{\alpha,\beta}(\mu_1)$ its minimum, at $\alpha_G$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:FG-algebra, lem:bet-pos}
+By $\log t\le t-1$, strict for $t\ne1$, and the values of Lemma~\ref{lem:grow-param},
+\[
+(B-A)\,G_{\alpha,\alpha_G}(\mu_1) < (B-\mu_0)(1+\alpha(A-\mu_0)) + (\mu_0-A)(1+\alpha(B-\mu_0)) - (B-A) = 0.
+\]
+The other two claims follow from $G_{\alpha,\beta} = G_{\alpha,\alpha_G}+G_{\alpha_G,\beta}$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:G-mono-param}
+\uses{def:FG, lem:grow-param}
+\lean{Arnold2026Optimal.strictMonoOn_logBetRatioChord_left, Arnold2026Optimal.strictAntiOn_logBetRatioChord_left}
+\leanok
+For $\mu_1\in(A,B)$, $\alpha\mapsto G_{\alpha,\beta}(\mu_1)$ is strictly increasing on $(\alpha_{\min},\alpha_G]$ and strictly decreasing on $[\alpha_G,\alpha_{\max})$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:FG-algebra, lem:F-mono, lem:G-max, lem:grow-param}
+Let $\alpha_G\le\alpha<\alpha'$ and write $\alpha=\alpha_G(\mu)$, with $\mu\ge\mu_1$. Since $\alpha<\alpha'$, $G_{\alpha',\alpha}$ is nondecreasing, so $G_{\alpha',\alpha}(\mu_1)\le G_{\alpha',\alpha}(\mu)<0$ by Lemma~\ref{lem:G-max} at $\mu$. The other case is similar.
+\end{proof}
+
+\begin{lemma}
+\label{lem:regrow-equation}
+\uses{def:FG, lem:grow-param}
+\lean{Arnold2026Optimal.existsUnique_logBetRatio_eq_logBetRatioChord}
+\leanok
+Let $\mu_0<\mu_1<B$ and $c\in(\mu_0,B]$. There is a unique $\alpha\in(\alpha_G,\alpha_{\max})$ with $F_{\alpha,\alpha_{\max}}(c) = G_{\alpha,\alpha_G}(\mu_1)$. For $c=\mu_1$ it is the parameter $\alpha_R$ of Theorem~\ref{thm:point}, and for $c=B$ that of Theorem~\ref{thm:one-sided}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:bet-pos, lem:F-mono-param, lem:G-mono-param}
+The difference $D(\alpha) = G_{\alpha,\alpha_G}(\mu_1)-F_{\alpha,\alpha_{\max}}(c)$ is continuous and strictly decreasing on $[\alpha_G,\alpha_{\max})$. It is positive at $\alpha_G$, where it is $-F_{\alpha_G,\alpha_{\max}}(c)$, and it tends to $-\infty$ at $\alpha_{\max}$, since $F_{\alpha,\alpha_G}(A)$ does and $\mu_1<B$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:regrow-equation-mirror}
+\uses{def:FG, lem:grow-param}
+\lean{Arnold2026Optimal.existsUnique_logBetRatio_eq_logBetRatioChord_of_lt}
+\leanok
+Let $A<\mu_1<\mu_0$ and $c\in[A,\mu_0)$. There is a unique $\alpha\in(\alpha_{\min},\alpha_G)$ with $F_{\alpha,\alpha_{\min}}(c) = G_{\alpha,\alpha_G}(\mu_1)$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:regrow-equation, lem:FG-algebra, lem:grow-param}
+Lemma~\ref{lem:regrow-equation} for the reflected problem.
+\end{proof}
+
+\begin{lemma}
+\label{lem:two-sided-param}
+\uses{def:FG}
+\lean{Arnold2026Optimal.twoSidedRegrowParam_mem_Ioo, Arnold2026Optimal.logBetRatio_twoSidedRegrowParam_left, Arnold2026Optimal.logBetRatio_twoSidedRegrowParam_right}
+\leanok
+The two-sided parameter $\hat\alpha = \frac{(A+B)/2-\mu_0}{(\mu_0-A)(B-\mu_0)}$ lies in $(\alpha_{\min},\alpha_{\max})$, and $F_{\hat\alpha,\alpha_{\min}}(A) = F_{\hat\alpha,\alpha_{\max}}(B) = -\log2$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:grow-param}
+$\hat\alpha = \alpha_G((A+B)/2)$, and the ratios of the bets are both $1/2$.
+\end{proof}

@@ -15,7 +15,7 @@ Paper: RemyDegenne/Arnold2026Optimal · LMLExplore fa6a0a4b7bfe · LMLRoadmaps a
 | R7 | GROW and REGROW e-variables for a set of alternatives: monotonicity, reduction to a complete class, optimality criteria, transport by a measurable equivalence | staged | S1 | todo | `ForLMLExplore/EValues/Numeraire/WorstCase.lean` |
 | R8 | The convex envelope of a function and its representation by the laws of given mean | staged | S2 | todo | `ForLMLExplore/Analysis/Convex/Envelope.lean` |
 | R9 | Coin-betting e-variables on `[A, B]`: the complete classes for the mean equal to and at most `μ₀`, and `GRO(Q)` as a supremum over the betting parameter | paper | | todo | `AC2026/Defs.lean`, `AC2026/CoinBetting.lean` |
-| R10 | The functions `F` and `G` of two betting parameters: monotonicity, convexity and concavity, and the equations that define the REGROW parameters | paper | | todo | `AC2026/LogBetRatio.lean` |
+| R10 | The functions `F` and `G` of two betting parameters: monotonicity, convexity and concavity, and the equations that define the REGROW parameters | paper | | proved | `AC2026/LogBetRatio.lean` |
 | R11 | Testing a Bernoulli (Example 1) | paper | | proved | `AC2026/Example1.lean` |
 | R12 | Testing a mean against a mean (Theorem 1 (a)) | paper | | todo | `AC2026/Theorem1A.lean` |
 | R13 | One-sided testing (Theorem 1 (b) and Remark 1) | paper | | todo | `AC2026/Theorem1B.lean`, `AC2026/Remark1.lean` |
@@ -67,6 +67,7 @@ Paper: RemyDegenne/Arnold2026Optimal · LMLExplore fa6a0a4b7bfe · LMLRoadmaps a
   `LMLExplore.strictConvexOn_klBerReal_left`, `LMLExplore.strictMonoOn_klBer` and
   `LMLExplore.strictAntiOn_klBer` give the convexity and monotonicity that R11 uses.
   `ProbabilityTheory.maxEPower_singleton_eq_klDiv` gives the value `kl(μ, μ₀)` of `GRO`.
+- R13: Remark 1 is proved. The item stays `todo` until Theorem 1 (b) is.
 
 ## Proposed targets
 
