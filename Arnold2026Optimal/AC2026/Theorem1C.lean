@@ -17,6 +17,14 @@ holds against the laws with mean at distance larger than `δ` from `μ₀`, for 
 `(μ₀ - δ, μ₀ + δ) ⊆ (A, B)`. In each case, the constant `1 = E_0` and `E_{α̂}` are the only GROW,
 respectively REGROW, e-variables among the coin-betting ones.
 
+## Implementation notes
+
+The statement is the paper's, and its part on `δ` is false for `δ = min (μ₀ - A) (B - μ₀)`, which
+the condition `(μ₀ - δ, μ₀ + δ) ⊆ (A, B)` allows: see `notes/paper-errata.md`, and
+`not_forall_isGROW_coinBet_abs_sub` and `not_isGROW_one_abs_sub` in `AC2026/TwoSided.lean`. That
+file proves everything else: the first part, `isGROW_isREGROW_compl_singleton`, and the part on `δ`
+when `[μ₀ - δ, μ₀ + δ] ⊆ (A, B)`, `isGROW_isREGROW_abs_sub`.
+
 ## References
 
 * [AC26] S. Arnold and E. Clerico, *Optimal e-values for testing the mean of a bounded random
@@ -48,6 +56,7 @@ theorem theorem_1_c (hA : A < μ₀) (hB : μ₀ < B) :
         (coinBet μ₀ (twoSidedRegrowParam A B μ₀)) ∧
       ∀ α, IsREGROW (meanLaws A B {μ₀}) (meanLaws A B {μ | δ < |μ - μ₀|}) (coinBet μ₀ α) →
         α = twoSidedRegrowParam A B μ₀ := by
+  -- not provable: false for `δ = min (μ₀ - A) (B - μ₀)`, see the implementation notes
   sorry
 
 end Arnold2026Optimal

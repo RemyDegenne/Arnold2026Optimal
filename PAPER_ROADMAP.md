@@ -19,7 +19,7 @@ Paper: RemyDegenne/Arnold2026Optimal · LMLExplore fa6a0a4b7bfe · LMLRoadmaps a
 | R11 | Testing a Bernoulli (Example 1) | paper | | proved | `AC2026/Example1.lean` |
 | R12 | Testing a mean against a mean (Theorem 1 (a)) | paper | | proved | `AC2026/Theorem1A.lean` |
 | R13 | One-sided testing (Theorem 1 (b) and Remark 1) | paper | | proved | `AC2026/Theorem1B.lean`, `AC2026/Remark1.lean` |
-| R14 | Two-sided testing (Theorem 1 (c)) | paper | | todo | `AC2026/Theorem1C.lean` |
+| R14 | Two-sided testing (Theorem 1 (c)) | paper | | todo | `AC2026/Theorem1C.lean`, `AC2026/TwoSided.lean` |
 | R15 | The mirror case (Theorem 2 (a) and (b)) | paper | | todo | `AC2026/Theorem2A.lean`, `AC2026/Theorem2B.lean` |
 
 ## Notes
@@ -67,6 +67,10 @@ Paper: RemyDegenne/Arnold2026Optimal · LMLExplore fa6a0a4b7bfe · LMLRoadmaps a
   `LMLExplore.strictConvexOn_klBerReal_left`, `LMLExplore.strictMonoOn_klBer` and
   `LMLExplore.strictAntiOn_klBer` give the convexity and monotonicity that R11 uses.
   `ProbabilityTheory.maxEPower_singleton_eq_klDiv` gives the value `kl(μ, μ₀)` of `GRO`.
+- R14: the headline statement is blocked, since the paper's claim is false for the largest `δ` that it
+  allows (E2 in `notes/paper-errata.md`). `AC2026/TwoSided.lean` is proved: it has the first part, the
+  corrected second part and the counterexamples. The item stays `todo` until the statement is
+  decided; its proof is then `isGROW_isREGROW_compl_singleton` and `isGROW_isREGROW_abs_sub`.
 
 ## Proposed targets
 

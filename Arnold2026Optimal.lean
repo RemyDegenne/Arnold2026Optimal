@@ -12,6 +12,7 @@ public import Arnold2026Optimal.AC2026.Theorem1B
 public import Arnold2026Optimal.AC2026.Theorem1C
 public import Arnold2026Optimal.AC2026.Theorem2A
 public import Arnold2026Optimal.AC2026.Theorem2B
+public import Arnold2026Optimal.AC2026.TwoSided
 public import Arnold2026Optimal.ForLMLExplore.Analysis.Convex.Caratheodory
 public import Arnold2026Optimal.ForLMLExplore.Analysis.Convex.Envelope
 public import Arnold2026Optimal.ForLMLExplore.Data.EReal.BigOperators

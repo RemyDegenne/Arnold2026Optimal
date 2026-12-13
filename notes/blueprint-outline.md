@@ -70,6 +70,9 @@ Written 2026-12-13, on LMLExplore `fa6a0a4`.
   the bounds `φ(α) ≤ F_{α,α_max}(μ₁)` and `φ(α) ≤ G_{α,α_G}(μ₁)`, and the three cases of `β`.
 - **D.** As (a) with the infimum over `μ > μ₁`; Remark 1 by direct calculation.
 - **E.** `GROW = sup_α min (f_α(A), f_α(B)) = 0`; `REGROW = sup_α min (F_{α,α_min}(A), F_{α,α_max}(B))`.
+  Done for the laws with mean in any set `M` that contains `A` and `B` (`AC2026/TwoSided.lean`), since
+  only the point masses at `A` and `B` matter. The paper's condition on `δ` does not ensure
+  `A, B ∈ M` (E2 in `notes/paper-errata.md`), so the headline statement is blocked.
 - **F.** The reflection `x ↦ A + B - x` maps Theorem 2 onto Theorem 1 and Remark 1, with
   `α ↦ -α`; `F` and `G` are invariant.
 

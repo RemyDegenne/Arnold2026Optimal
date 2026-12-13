@@ -27,3 +27,34 @@ are numbered `E1`, `E2`, … and never renumbered.
   counterexample.
 - **Kind:** false statement in a proof, with no effect on the result.
 - **Found:** round of 2026-12-13, on Theorem 1 (a).
+
+## E2. Theorem 1 (c): the case `δ = min(μ₀ - A, B - μ₀)` has to be excluded
+
+- **Where:** arXiv:2601.11347v2, Theorem 1 (c), page 4, last sentence, and Appendix D, page 13, last
+  paragraph of the proof of Theorem 1 (c).
+- **Error:** the claim for the alternatives `Q̂_δ = {Q : |E_Q[X] - μ₀| > δ}` is stated for every
+  `δ > 0` with `(μ₀ - δ, μ₀ + δ) ⊆ (A, B)`. Both intervals are open, so `δ = min(μ₀ - A, B - μ₀)` is
+  allowed. For this `δ`, an endpoint is at distance exactly `δ` from `μ₀`, so that no law in `Q̂_δ`
+  has its mean there, and the claim is false:
+  - If `μ₀ = (A + B)/2` and `δ = μ₀ - A = B - μ₀`, then `Q̂_δ` is empty. Every e-variable is then GROW
+    and REGROW, with the infimum over the empty set equal to `+∞`, and neither is determined.
+  - If `δ = μ₀ - A < B - μ₀`, then `Q̂_δ` is the one-sided alternative `E_Q[X] > μ₁` with
+    `μ₁ = μ₀ + δ = 2μ₀ - A`. The e-variable `E_α` with `α = (μ₁ - μ₀)/((μ₀ - A)(B - μ₀)) > 0` has a
+    positive worst-case e-power, at least its e-power under the law on `{A, B}` of mean `μ₁`. The
+    e-power of the constant `1` is `0`, so that it is not GROW. The case `δ = B - μ₀ < μ₀ - A` is
+    symmetric.
+
+  In the proof, the step `inf_{|μ - μ₀| > δ} f_α^c(μ) = min{f_α(A), f_α(B)}`, and the corresponding
+  one for `F_{α,β}^c`, need both `A` and `B` at distance more than `δ` from `μ₀`.
+- **Correction:** assume `[μ₀ - δ, μ₀ + δ] ⊆ (A, B)`, that is `δ < min(μ₀ - A, B - μ₀)`. Then `δ_A`
+  and `δ_B` are in `Q̂_δ` and the paper's proof applies. Alternatively, keep the condition on `δ` and
+  take the alternatives `|E_Q[X] - μ₀| ≥ δ`. The first part of the theorem, for the alternatives
+  `E_Q[X] ≠ μ₀`, is correct.
+- **Lean:** `Arnold2026Optimal.isGROW_isREGROW_abs_sub` is the corrected form, and
+  `Arnold2026Optimal.isGROW_isREGROW_compl_singleton` the first part. The two counterexamples are
+  `Arnold2026Optimal.not_forall_isGROW_coinBet_abs_sub` (GROW is not unique on `[0, 1]` for
+  `μ₀ = δ = 1/2`) and `Arnold2026Optimal.not_isGROW_one_abs_sub` (the constant `1` is not GROW for
+  `δ = μ₀ - A < B - μ₀`). All are in `AC2026/TwoSided.lean`. The headline statement
+  `Arnold2026Optimal.theorem_1_c` is still the paper's, so it is false and marked blocked.
+- **Kind:** missing hypothesis (a boundary case).
+- **Found:** round of 2026-12-13, area E. The phase-1 statement check had not found it.
