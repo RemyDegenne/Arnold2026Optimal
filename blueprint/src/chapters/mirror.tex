@@ -1,17 +1,66 @@
 \chapter{The mirror case}
 \label{chap:mirror}
 
-Area F. Appendix E of \cite{AC26}.
+Area F. Appendix E of \cite{AC26}, the case $\mu_1<\mu_0$ that \cite[Remark 2]{AC26} refers to. The reflection of the interval reduces it to the case $\mu_0<\mu_1$. The invariance of $F$ and $G$ is in Lemma~\ref{lem:FG-algebra}, and the change of sign of $\alpha_G$ in Lemma~\ref{lem:grow-param}.
+
+\begin{definition}
+\label{def:reflection}
+\lean{Arnold2026Optimal.reflectIcc, Arnold2026Optimal.reflectIcc_reflectIcc, Arnold2026Optimal.inv_add_sub_sub_left}
+\leanok
+Let $\rho(x) = A+B-x$, the reflection of $[A,B]$. It is a measurable involution. The parameter $\alpha_{\max}$ for the mean $\rho(\mu_0)$ is $-\alpha_{\min}$ for the mean $\mu_0$.
+\end{definition}
+
+\begin{lemma}
+\label{lem:reflection-laws}
+\uses{def:reflection}
+\lean{Arnold2026Optimal.integral_coe_map_reflectIcc, Arnold2026Optimal.mapNull_reflectIcc_meanLaws}
+\leanok
+Let $M\subseteq\R$. The images by $\rho$ of the laws on $[A,B]$ with mean in $M$ are the laws on $[A,B]$ with mean in $\rho^{-1}(M)$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The image of $Q$ has mean $A+B-\E_Q[X]$, and $\rho$ is an involution.
+\end{proof}
+
+\begin{lemma}
+\label{lem:reflection-grow}
+\uses{def:worst-case, def:reflection}
+\lean{Arnold2026Optimal.coinBet_comp_reflectIcc, Arnold2026Optimal.isGROW_coinBet_reflect_iff, Arnold2026Optimal.isREGROW_coinBet_reflect_iff}
+\leanok
+Let $M, M'\subseteq\R$. The bet $E_\alpha$ for the mean $\mu_0$ is GROW, respectively REGROW, for the laws with mean in $M$ against those with mean in $M'$ if and only if the bet $E_{-\alpha}$ for the mean $\rho(\mu_0)$ is GROW, respectively REGROW, for the laws with mean in $\rho^{-1}(M)$ against those with mean in $\rho^{-1}(M')$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:reflection-laws, lem:grow-transport}
+The composition of the bet $E_{-\alpha}$ for the mean $\rho(\mu_0)$ with $\rho$ is the bet $E_\alpha$ for the mean $\mu_0$. Lemma~\ref{lem:grow-transport} for $\rho$ and Lemma~\ref{lem:reflection-laws} conclude.
+\end{proof}
 
 \begin{theorem}
 \label{thm:mirror}
-\lean{Arnold2026Optimal.theorem_2_a, Arnold2026Optimal.theorem_2_b}
+\uses{def:worst-case, def:FG}
+\lean{Arnold2026Optimal.theorem_2_a}
 \leanok
-GROW and REGROW e-variables when $\mu_1 < \mu_0$ \cite[Theorem 2]{AC26}, the case that \cite[Remark 2]{AC26} refers to.
+GROW and REGROW e-variables for the mean $\mu_0$ against the mean $\mu_1 < \mu_0$ \cite[Theorem 2 (a)]{AC26}.
 \end{theorem}
 
 \begin{proof}
-\uses{thm:point, thm:one-sided, rem:one-sided}
-The reflection $x \mapsto A + B - x$, with $\alpha \mapsto -\alpha$, maps the problems onto those of Theorems~\ref{thm:point} and~\ref{thm:one-sided}, and preserves $F$ and $G$.
+\leanok
+\uses{thm:point, lem:reflection-grow, lem:regrow-equation-mirror, lem:FG-algebra, lem:grow-param}
+By Lemma~\ref{lem:reflection-grow}, the problem is that of Theorem~\ref{thm:point} for the means $\rho(\mu_0)<\rho(\mu_1)$, with $\alpha\mapsto-\alpha$. The reflection preserves $F$ and $G$, changes the sign of $\alpha_G$, and exchanges $\alpha_{\max}$ and $-\alpha_{\min}$. The uniqueness of the REGROW parameter is Lemma~\ref{lem:regrow-equation-mirror} for $c=\mu_1$.
 \end{proof}
 
+\begin{theorem}
+\label{thm:mirror-one-sided}
+\uses{def:worst-case, def:FG}
+\lean{Arnold2026Optimal.theorem_2_b}
+\leanok
+GROW and REGROW e-variables for the mean at least $\mu_0$ against the mean smaller than $\mu_1 < \mu_0$ \cite[Theorem 2 (b)]{AC26}.
+\end{theorem}
+
+\begin{proof}
+\leanok
+\uses{thm:one-sided, rem:one-sided, lem:reflection-grow, lem:regrow-equation-mirror, lem:FG-algebra, lem:grow-param}
+By Lemma~\ref{lem:reflection-grow}, the problem is that of Theorem~\ref{thm:one-sided} for the means $\rho(\mu_0)<\rho(\mu_1)$, with $\alpha\mapsto-\alpha$. The GROW parameter is $-\alpha_G(\rho(\mu_1))=\alpha_G(\mu_1)$, where the first $\alpha_G$ is that of the reflected problem. The REGROW parameter is the opposite of that of \cite[(8)]{AC26} for the reflected means. It solves the equation by Remark~\ref{rem:one-sided}, and the solution is unique by Lemma~\ref{lem:regrow-equation-mirror} for $c=A$.
+\end{proof}

@@ -20,7 +20,7 @@ Paper: RemyDegenne/Arnold2026Optimal · LMLExplore fa6a0a4b7bfe · LMLRoadmaps a
 | R12 | Testing a mean against a mean (Theorem 1 (a)) | paper | | proved | `AC2026/Theorem1A.lean` |
 | R13 | One-sided testing (Theorem 1 (b) and Remark 1) | paper | | proved | `AC2026/Theorem1B.lean`, `AC2026/Remark1.lean` |
 | R14 | Two-sided testing (Theorem 1 (c)) | paper | | todo | `AC2026/Theorem1C.lean`, `AC2026/TwoSided.lean` |
-| R15 | The mirror case (Theorem 2 (a) and (b)) | paper | | todo | `AC2026/Theorem2A.lean`, `AC2026/Theorem2B.lean` |
+| R15 | The mirror case (Theorem 2 (a) and (b)) | paper | | proved | `AC2026/Reflection.lean`, `AC2026/Theorem2A.lean`, `AC2026/Theorem2B.lean` |
 
 ## Notes
 

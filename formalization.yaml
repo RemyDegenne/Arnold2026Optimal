@@ -65,7 +65,9 @@ status:
     Theorem 1 (c) is blocked (2026-12-13): its claim for the alternatives at distance more than delta
     is false for the largest delta that the paper allows (E2 in notes/paper-errata.md). The rest of
     it, and the corrected claim, are proved in AC2026/TwoSided.lean.
-  sorry_count: 3
+    Theorem 2 (a) and (b) proved from Theorem 1 (a) and (b), by the reflection of [A, B] in
+    AC2026/Reflection.lean (2026-12-13).
+  sorry_count: 1
   sorry_in_definitions: 0
 
 automation:
@@ -134,12 +136,12 @@ alignment:
     - source: "thm:mirror — Theorem 2 (a)"
       lean: "Arnold2026Optimal.theorem_2_a"
       module: "Arnold2026Optimal.AC2026.Theorem2A"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       note: "Uniqueness of the GROW and REGROW e-variables is stated among the coin-betting e-variables, as the paper's proof reduces to them."
-    - source: "thm:mirror — Theorem 2 (b)"
+    - source: "thm:mirror-one-sided — Theorem 2 (b)"
       lean: "Arnold2026Optimal.theorem_2_b"
       module: "Arnold2026Optimal.AC2026.Theorem2B"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       note: "Uniqueness of the GROW and REGROW e-variables is stated among the coin-betting e-variables, as the paper's proof reduces to them."
