@@ -111,6 +111,10 @@ and `G`. With `S` the null of mean `μ₀` (the `_Iic` variants are for a mean a
 - **REGROW, upper bound at the other `α`.** `worstRelEPower_coinBet_le_logBetRatio` at a point mass,
   `worstRelEPower_coinBet_le_logBetRatioChord` at a law on `{A, B}`, and
   `worstRelEPower_coinBet_eq_bot` at `α_min` and `α_max`.
+- **One-sided testing** (`AC2026/Theorem1B.lean`). The mean `μ₁` is not an alternative:
+  `le_logBetRatioChord_of_forall_Ioo` passes the bounds at the means `μ > μ₁` to the limit. The lower
+  bound at `α̃` uses the constant minorant `F_{α̃,β}(B)` for `β ≥ α̃`, so it does not need that
+  `F_{α̃,β}` is convex.
 - **Theorem 2.** `isGROW_mapNull_iff` and `isREGROW_mapNull_iff`, for the reflection
   `x ↦ A + B - x` of `[A, B]`.
 

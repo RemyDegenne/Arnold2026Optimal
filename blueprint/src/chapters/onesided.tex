@@ -8,7 +8,7 @@ Area D.
 \uses{def:FG, lem:grow-param}
 \lean{Arnold2026Optimal.one_add_oneSidedRegrowParam_mul_sub_left, Arnold2026Optimal.one_add_oneSidedRegrowParam_mul_sub_right, Arnold2026Optimal.oneSidedRegrowParam_mem_Ioo, Arnold2026Optimal.logBetRatio_oneSidedRegrowParam, Arnold2026Optimal.logBetRatioChord_oneSidedRegrowParam}
 \leanok
-Let $p = \frac{\mu_1-A}{B-A}$, $q = 1-p$, $r = p^{p/q}$, and let $\tilde\alpha$ be the parameter of \cite[(6)]{AC26}. The bet with parameter $\tilde\alpha$ is $\frac{(B-\mu_1)r}{(B-\mu_0)(1+qr)}$ at $A$ and $\frac{B-A}{(\mu_0-A)(1+qr)}$ at $B$. Moreover $\tilde\alpha\in(\alpha_G,\alpha_{\max})$ and
+Let $p = \frac{\mu_1-A}{B-A}$, $q = 1-p$, $r = p^{p/q}$, and let $\tilde\alpha$ be the parameter of \cite[(8)]{AC26}. The bet with parameter $\tilde\alpha$ is $\frac{(B-\mu_1)r}{(B-\mu_0)(1+qr)}$ at $A$ and $\frac{B-A}{(\mu_0-A)(1+qr)}$ at $B$. Moreover $\tilde\alpha\in(\alpha_G,\alpha_{\max})$ and
 \[
 F_{\tilde\alpha,\alpha_{\max}}(B) = G_{\tilde\alpha,\alpha_G}(\mu_1) = -\log(1+qr).
 \]
@@ -34,14 +34,78 @@ The explicit one-sided REGROW parameter is the unique solution in $(\alpha_G, \a
 Lemma~\ref{lem:one-sided-param} gives the solution, and Lemma~\ref{lem:regrow-equation} for $c=B$ its uniqueness.
 \end{proof}
 
+The alternatives are the laws of mean larger than $\mu_1$. The worst-case criteria over them are written $\inf_{\mu>\mu_1}$. The mean $\mu_1$ is not an alternative, and its part is played by the limit of the means $\mu>\mu_1$.
+
+\begin{lemma}
+\label{lem:one-sided-limit}
+\uses{def:FG}
+\lean{Arnold2026Optimal.le_logBetRatioChord_of_forall_Ioo}
+\leanok
+If $c \le G_{\alpha,\beta}(\mu)$ for all $\mu\in(\mu_1,B)$, where $\mu_1<B$, then $c \le G_{\alpha,\beta}(\mu_1)$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+$G_{\alpha,\beta}$ is affine, hence continuous.
+\end{proof}
+
+\begin{lemma}
+\label{lem:one-sided-grow}
+\uses{def:worst-case, def:FG, lem:grow-param}
+\lean{Arnold2026Optimal.worstEPower_coinBet_Ioi, Arnold2026Optimal.worstEPower_coinBet_Ioi_inv, Arnold2026Optimal.worstEPower_coinBet_Ioi_lt}
+\leanok
+For $\alpha\in[0,\alpha_{\max})$, the worst-case e-power of $E_\alpha$ over the means larger than $\mu_1$ is $G_{\alpha,0}(\mu_1)$, and for $\alpha=\alpha_{\max}$ it is $-\infty$. Among the $\alpha\in[0,\alpha_{\max}]$, it has the unique maximizer $\alpha_G$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:epower-chord, lem:regrow-lower, lem:regrow-upper, lem:one-sided-limit, lem:bet-pos, lem:FG-algebra, lem:F-mono, lem:F-convex, lem:G-max}
+Let $\alpha\in[0,\alpha_{\max})$. The e-power of $E_\alpha$ under the law on $\{A,B\}$ of mean $\mu$ is $G_{\alpha,0}(\mu)$, which gives the upper bound with Lemma~\ref{lem:one-sided-limit}. Since $F_{\alpha,0}=f_\alpha$ is concave, $\E_Q[f_\alpha]\ge G_{\alpha,0}(\E_Q[X])\ge G_{\alpha,0}(\mu_1)$ for every alternative $Q$, as $G_{\alpha,0}$ is nondecreasing. For $\alpha=\alpha_{\max}$, the bet vanishes at $A$, which some alternative charges. Finally $G_{\alpha,0}(\mu_1) = G_{\alpha,\alpha_G}(\mu_1)+G_{\alpha_G,0}(\mu_1)$, and $G_{\alpha,\alpha_G}(\mu_1)<0$ for $\alpha\ne\alpha_G$ by Lemma~\ref{lem:G-max}.
+\end{proof}
+
+\begin{lemma}
+\label{lem:one-sided-regrow-upper}
+\uses{def:worst-case, def:FG}
+\lean{Arnold2026Optimal.worstRelEPower_coinBet_Ioi_le_logBetRatio, Arnold2026Optimal.worstRelEPower_coinBet_Ioi_le_logBetRatioChord}
+\leanok
+The worst-case relative e-power of $E_\alpha$ over the means larger than $\mu_1$ is at most $F_{\alpha,\alpha_{\max}}(B)$ for $\alpha\ge0$, and at most $G_{\alpha,\beta}(\mu_1)$ for $\alpha,\beta\in[0,\alpha_{\max})$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{cor:one-sided, lem:regrow-upper, lem:one-sided-limit}
+Lemma~\ref{lem:regrow-upper} for the point mass at $B$, and for the laws on $\{A,B\}$ of mean $\mu\in(\mu_1,B)$ with Lemma~\ref{lem:one-sided-limit}.
+\end{proof}
+
+\begin{lemma}
+\label{lem:one-sided-regrow}
+\uses{def:worst-case, lem:one-sided-param}
+\lean{Arnold2026Optimal.worstRelEPower_coinBet_oneSidedRegrowParam, Arnold2026Optimal.worstRelEPower_coinBet_Ioi_lt}
+\leanok
+The worst-case relative e-power of $E_{\tilde\alpha}$ over the means larger than $\mu_1$ is $-\log(1+qr)$, with $q$ and $r$ as in Lemma~\ref{lem:one-sided-param}. That of $E_\alpha$ is smaller for every other $\alpha\in[0,\alpha_{\max}]$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{rem:one-sided, lem:one-sided-regrow-upper, lem:regrow-lower, lem:regrow-upper, lem:bet-pos, lem:F-mono-param, lem:F-mono, lem:F-convex, lem:FG-chord, lem:G-max, lem:G-mono-param}
+Let $c = F_{\tilde\alpha,\alpha_{\max}}(B) = G_{\tilde\alpha,\alpha_G}(\mu_1) = -\log(1+qr)$. The upper bound by $c$ is Lemma~\ref{lem:one-sided-regrow-upper}. For the lower bound, Lemma~\ref{lem:regrow-lower} asks, for each $\beta\in[0,\alpha_{\max}]$ and $\mu>\mu_1$, for an affine minorant of $F_{\tilde\alpha,\beta}$ with the value $c$ at $\mu$.
+\begin{itemize}
+\item If $\beta\ge\tilde\alpha$, the constant $c$ is one: $F_{\tilde\alpha,\beta}$ is nonincreasing, and $F_{\tilde\alpha,\beta}(B)\ge F_{\tilde\alpha,\alpha_{\max}}(B)$.
+\item If $\beta\le\tilde\alpha$, then $F_{\tilde\alpha,\beta}$ is concave, hence above its chord, and $G_{\tilde\alpha,\beta}(\mu)\ge G_{\tilde\alpha,\beta}(\mu_1)\ge G_{\tilde\alpha,\alpha_G}(\mu_1)$ by Lemma~\ref{lem:G-max}.
+\end{itemize}
+Let $\alpha\ne\tilde\alpha$. If $\alpha<\tilde\alpha$, then $F_{\alpha,\alpha_{\max}}(B)<c$. If $\tilde\alpha<\alpha<\alpha_{\max}$, then $G_{\alpha,\alpha_G}(\mu_1)<c$ by Lemma~\ref{lem:G-mono-param}. If $\alpha=\alpha_{\max}$, the criterion is $-\infty$, since the bet vanishes at $A$, which some alternative charges.
+\end{proof}
+
 \begin{theorem}
 \label{thm:one-sided}
+\uses{def:worst-case}
 \lean{Arnold2026Optimal.theorem_1_b}
 \leanok
 GROW and REGROW e-variables for the mean at most $\mu_0$ against the mean larger than $\mu_1$ \cite[Theorem 1 (b)]{AC26}.
 \end{theorem}
 
 \begin{proof}
-\uses{lem:reduction, lem:c-envelope, cor:one-sided, rem:one-sided, lem:bet-pos, lem:F-mono-param, lem:F-mono, lem:F-convex, lem:FG-chord, lem:G-max, lem:G-mono-param}
-As Theorem~\ref{thm:point}, with the infimum over $\mu > \mu_1$ and Corollary~\ref{cor:one-sided}.
+\leanok
+\uses{lem:reduction, lem:one-sided-param, lem:one-sided-grow, lem:one-sided-regrow}
+By Lemma~\ref{lem:reduction}, GROW and REGROW compare the coin-betting e-variables $E_\alpha$ with $\alpha\in[0,\alpha_{\max}]$. Lemmas~\ref{lem:one-sided-grow} and~\ref{lem:one-sided-regrow} give their unique maximizers.
 \end{proof}

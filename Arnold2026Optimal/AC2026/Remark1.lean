@@ -15,7 +15,7 @@ unique solution there of `F_{α̃, α_max}(B) = G_{α̃, α_G}(μ₁)`, where `�
 [AC26, Remark 1]. As in Theorem 1 (a), `α = α_max` is not a solution under the paper's conventions.
 
 The proof computes the bet `1 + α̃ (x - μ₀)` at `A` and at `B`. Both sides of the equation are then
-`-log (1 + q r)`, with `q = (B - μ₁) / (B - A)` and the `r` in (6) of [AC26]
+`-log (1 + q r)`, with `q = (B - μ₁) / (B - A)` and the `r` in (8) of [AC26]
 (`logBetRatio_oneSidedRegrowParam`, `logBetRatioChord_oneSidedRegrowParam`). Uniqueness is the case
 `c = B` of `existsUnique_logBetRatio_eq_logBetRatioChord`.
 
@@ -34,7 +34,7 @@ namespace Arnold2026Optimal
 
 variable {A B μ₀ μ₁ : ℝ}
 
-/-- The factor `r = p ^ (p / (1 - p))` in (6) of [AC26], for `p = (μ₁ - A) / (B - A)`, lies in
+/-- The factor `r = p ^ (p / (1 - p))` in (8) of [AC26], for `p = (μ₁ - A) / (B - A)`, lies in
 `(0, 1)`. -/
 lemma rpow_div_mem_Ioo (hμ₁ : μ₁ ∈ Ioo A B) :
     ((μ₁ - A) / (B - A)) ^ ((μ₁ - A) / (B - μ₁)) ∈ Ioo (0 : ℝ) 1 := by
@@ -109,7 +109,7 @@ lemma oneSidedRegrowParam_mem_Ioo (hA : A < μ₀) (hB : μ₀ < B) (hμ₁ : μ
     positivity
 
 /-- At the one-sided REGROW parameter, `F_{α,α_max}(B) = -log (1 + q r)` for the `r` in
-(6) of [AC26] and `q = (B - μ₁) / (B - A)` [AC26, Remark 1]. -/
+(8) of [AC26] and `q = (B - μ₁) / (B - A)` [AC26, Remark 1]. -/
 lemma logBetRatio_oneSidedRegrowParam (hA : A < μ₀) (hB : μ₀ < B) (hμ₁ : μ₁ ∈ Ioo A B) :
     logBetRatio μ₀ (oneSidedRegrowParam A B μ₀ μ₁) (μ₀ - A)⁻¹ B =
       -Real.log (1 + (B - μ₁) / (B - A) * ((μ₁ - A) / (B - A)) ^ ((μ₁ - A) / (B - μ₁))) := by
@@ -128,7 +128,7 @@ lemma logBetRatio_oneSidedRegrowParam (hA : A < μ₀) (hB : μ₀ < B) (hμ₁ 
   field_simp
 
 /-- At the one-sided REGROW parameter, `G_{α,α_G}(μ₁) = -log (1 + q r)` for the `r` in
-(6) of [AC26] and `q = (B - μ₁) / (B - A)` [AC26, Remark 1]. -/
+(8) of [AC26] and `q = (B - μ₁) / (B - A)` [AC26, Remark 1]. -/
 lemma logBetRatioChord_oneSidedRegrowParam (hA : A < μ₀) (hB : μ₀ < B) (hμ₁ : μ₁ ∈ Ioo A B) :
     logBetRatioChord A B μ₀ (oneSidedRegrowParam A B μ₀ μ₁) (growParam A B μ₀ μ₁) μ₁ =
       -Real.log (1 + (B - μ₁) / (B - A) * ((μ₁ - A) / (B - A)) ^ ((μ₁ - A) / (B - μ₁))) := by
